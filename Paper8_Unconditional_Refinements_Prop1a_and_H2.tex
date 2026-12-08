@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=2.3cm]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Unconditional Refinements of Proposition $(1 - a)$ via Lichtman's Dispersion Estimates, Multi-Profile Fractional Bounds for $H_2$, and Rational Shifted Convolutions for $r(n)$}}
+
+\author{Leonardo Arzeno\thanks{ORCID: \texttt{0009-0006-0536-4673}. Reproducibility scripts (\texttt{certifica\_paper8.py}; directed-rounding certificate \texttt{certificado\_p8.py}) and Lean~4 formalization (\texttt{ConvolucaoRacionalVaughan.lean}, 18 theorems, 0 \texttt{sorry}) accompany this preprint.}}
+
+\date{December 1, 2026 (revised December 3, 2026 — v2.3)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish three unconditional advances in analytic number theory connected to twin primes, bounded prime gaps, and prime-detecting quasimodular forms:
+\begin{enumerate}
+  \item \emph{Unconditional Proposition $(1 - 1.726)$ (certified with directed rounding) and sharpened band gap for $r(p+2)$:} Building on Li--Liu (\texttt{arXiv:2606.05224}, Proposition $(1 - 1.75)$) and our earlier refinement to $(1 - 1.738)$ via Wu's double sieve (Paper~6), we observe that in the four shifted-prime terms $T_4, T_5$ ($q = p_1 d$) and $T_6, T_7$ ($q = p_1 p_2 d$), the explicit outer prime factor supplies the fixed divisor $q_2 \sim x^w$ required by the literal four-inequality dispersion bound of Lichtman (\texttt{arXiv:2309.08522}, Proposition~5.2, Kim--Sarnak $\theta = 7/32$), elevating the admissible distribution level above $4/7$ up to $66/107 \approx 0.61682$ while using only classical Iwaniec well-factorability of $\lambda_d^\pm$. Accounting strictly for both cases $N \le D$ and $D < N \le x^{1/3}$ and choosing rational cuts $(\alpha, \beta, \gamma) = (\frac{89}{1000}, \frac{143}{1000}, \frac{11}{40})$, we certify \textbf{Proposition $(1 - 1.726)$} by interval arithmetic with directed rounding (\texttt{certificado\_p8.py}, Section~\ref{sec:cert}: rigorous lower bounds $+0.0151$ at $a = 1.726$ and $+0.0341$ at $a = 1.727$; the conservative prime-only-$q_2$ regime certifies $(1 - 1.727)$ with $+0.0179$; Wu's table checked against its source), yielding the band gap $r(p+2) = 0$ or $r(p+2) > \frac{10}{3}(p+2)^{2.57937}$ for $\gg x/\log^2 x$ primes $p \le x$. Non-rigorous dual-resolution Gauss--Legendre quadrature still gives a positive margin down to $a = 1.725$ ($+0.001205$, discrepancy $1.33\times 10^{-6}$, exponent $2.57971$; $+0.472418$ at $a = 1.750$, a $+226\%$ gain over Li--Liu).
+  \item \emph{Multi-profile fractional improvement for $H_2$ in Lewulis's reciprocal-product family:} Using Cauchy contour-rotated 1D Laplace evaluation and a mixture of five rational fractional profiles $(1 + a_j t_i)^{-\gamma_j}$ ($\gamma_j \in \{0.92, 0.96, 1.00, 1.04, 1.08\}$, $\varepsilon = 19/5000$, $\deg Q = 10$), we reduce Lewulis's tuple size (\texttt{arXiv:2610.41113}, Table~2: $k = 3\,438$) by $16$ elements to \textbf{$k = 3\,422$}, certified on a fixed rationalized vector $c_{\mathrm{rat}} \in \mathbb{Q}^{55}$ ($R(c_{\mathrm{rat}}) = 8.0000636733 > 8$, dual-resolution error $1.39\times 10^{-11}$, independent 30-digit \texttt{mpmath} check $2.13\times 10^{-14}$). By strict monotonicity over Lewulis's admissible $3438$-tuple, $H_2 \le H(3\,422) \le 31\,108$ within this scalable family.
+  \item \emph{Exact rational shifted convolutions for $r(n)$, modular completion $\widehat{R}$, and Lean~4 verification:} Replacing $E_2 \mapsto E_2^* = E_2 - \frac{3}{\pi y}$ decomposes $R(\tau)$ into pure-weight almost holomorphic modular forms $\widehat{R}_6 + \widehat{R}_4 + \widehat{R}_2 + \frac{11}{48}$ on $\mathrm{SL}_2(\mathbb{Z})$. In the blocked shifted convolution $\sum_{\gcd(n(n+2), P_k)=1} f(n)f(n+2) W(n/X)$ ($f(n) = 5(\sigma_{-1}(n)-\sigma_{-3}(n))$), all transcendental powers $\pi^{2j}$ cancel identically, yielding exact rational constants $C_R(1) = \frac{2425}{256}$, $C_R(2) = \frac{25}{68}$, $C_R(6) = \frac{5155}{190\,281}$, and $C_R(30) = \frac{23\,034\,124}{4\,308\,025\,267}$, while the smooth Kuznetsov error drops by $7\,200\times$ in $n \equiv 5 \pmod 6$. All 18 algebraic, modular, and Vaughan-Dirichlet identities are formally verified in Lean~4 (\texttt{ConvolucaoRacionalVaughan.lean}, zero \texttt{sorry}, standard axioms only).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+This paper delivers two concrete unconditional improvements over recent 2026 benchmarks in prime-gap and sieve theory---Li--Liu~\cite{LiLiu2026} (\texttt{arXiv:2606.05224}) and Lewulis~\cite{Lewulis2026} (\texttt{arXiv:2610.41113})---together with a formally verified Lean~4 analysis of the shifted convolution of the quasimodular prime detector $r(n) = 5[(n^2 - n + 1)\sigma_1(n) - \sigma_3(n)]$ of Craig--van Ittersum--Ono~\cite{CIO2024} and~\cite{Arzeno2026P2,Arzeno2026P6}.
+
+Recall that \emph{Proposition $(1 - a)$} ($1 \le a \le 2$) asserts the existence of infinitely many primes $p$ such that $p + 2 = r q$ with $r = 1$ or $r$ prime, $q$ prime, and $r \le q^{a-1}$ (equivalently $r \le (p+2)^{1 - 1/a}$). Chen's theorem~\cite{Chen1973} corresponds to $a = 2$; Li and Liu~\cite{LiLiu2026} proved Proposition $(1 - 1.75)$ unconditionally using the level-$4/7$ linear sieve of Bombieri--Friedlander--Iwaniec~\cite{BFI1986}; and in Paper~6~\cite{Arzeno2026P6} we refined this to Proposition $(1 - 1.738)$ via Wu's double sieve~\cite{Wu2004} at level $4/7$. Our first theorem pushes this boundary below $1.73$ and across $\alpha_{\max} = 1 - 1/a \approx 0.420$ by incorporating Lichtman's refined dispersion estimate~\cite{Lichtman2023}.
+
+\begin{theorem}[Unconditional Proposition $(1 - 1.726)$ and band gap for $r(p+2)$]\label{thm:1725}
+Proposition $(1 - 1.726)$ holds unconditionally. The margin is certified by interval arithmetic with directed rounding (Section~\ref{sec:cert}), with rigorous lower bounds $+0.0151$ at $a = 1.726$ and $+0.0341$ at $a = 1.727$ for $4\pi_{1,a}(x)/(C x/\log^2 x)$; the conservative prime-only-$q_2$ regime certifies $(1 - 1.727)$ with lower bound $+0.0179$. For all sufficiently large $x$,
+\begin{equation}\label{eq:pi_1725}
+\begin{gathered}
+  \pi_{1, 1.726}(x) \;>\; 0.0037\, C\,\frac{x}{\log^2 x}, \qquad
+  \pi_{1, 1.727}(x) \;>\; 0.0085\, C\,\frac{x}{\log^2 x}, \\
+  \pi_{1, 1.727}(x) \;>\; 0.0044\, C\,\frac{x}{\log^2 x}\ \text{(prime-only } q_2\text{)},
+\end{gathered}
+\end{equation}
+where $C = 2\prod_{p>2}(1 - (p-1)^{-2})$. Dual-resolution Gauss--Legendre quadrature (not rigorous) gives a positive margin down to $a = 1.725$ ($+0.001205$, discrepancy $1.33\times 10^{-6}$), where the rigorous lower bound is $-0.0039$; at Li--Liu's benchmark $a = 1.75$ the certified margin is $+0.4673$, against $+0.14488$~\cite{LiLiu2026} and $+0.23837$~\cite{Arzeno2026P6}.
+Consequently, for $\gg x/\log^2 x$ primes $p \le x$, the quasimodular prime detector $r(p+2)$ satisfies the unconditional dichotomous band gap
+\begin{equation}\label{eq:band_gap}
+  r(p+2) = 0 \qquad \text{or} \qquad r(p+2) > \frac{10}{3}\,(p+2)^{2.57937}
+\end{equation}
+(exponent $3 - \tau$ with $\tau = 1 - 1/1.726$; it would rise to $2.57971$ at the quadrature threshold $a = 1.725$).
+\end{theorem}
+
+Second, in the study of bounded gaps between three primes $H_2 = \liminf_{n \to \infty}(p_{n+2} - p_n)$, Polymath8b~\cite{Polymath8b} reduced $H_2 \le H(k)$ under Bombieri--Vinogradov ($\varpi = 1/2$) to finding a symmetric test function $F$ supported on $\sum_{i=1}^k t_i \le 1 + \varepsilon$ with variational ratio $M_{k,\varepsilon}(F) > 8$. While general symmetric-polynomial weights yield stronger absolute bounds ($H_2 \le 20\,370$ as noted in~\cite{Lewulis2026}), Lewulis~\cite{Lewulis2026} demonstrated that the scalable reciprocal-product family $F(t) = Q(1+\varepsilon - \sum t_i)\prod_{i=1}^k (1 + a t_i)^{-1}$ already achieves $M_{3438, 0.004} \ge 8.00017902 > 8$, giving $H_2 \le H(3\,438) \le 31\,140$. Generalizing to a linear combination of five fractional-power profiles yields a $16$-element reduction.
+
+\begin{theorem}[Multi-profile fractional bound for $H_2$]\label{thm:H2}
+For $k = 3\,422$ and $\varepsilon = \frac{19}{5000} = 0.0038$, there exists an explicit $5$-profile fractional test function
+\begin{equation}\label{eq:F_multi}
+  F(t_1, \dots, t_k) = \sum_{j=1}^{5} Q_j\!\Big(1 + \varepsilon - \sum_{i=1}^k t_i\Big)\prod_{i=1}^{k}(1 + a_j t_i)^{-\gamma_j}
+\end{equation}
+with $\deg Q_j = 10$, $\gamma_j \in \{0.92, 0.96, 1.00, 1.04, 1.08\}$, and explicit rationalized coefficients $c_{\mathrm{rat}} \in \mathbb{Q}^{55}$ such that $I(c_{\mathrm{rat}}) = 6.0526\times 10^{-4} > 0$ and
+\begin{equation}\label{eq:M_3422}
+  M_{3422, 19/5000}(F) = 8.0000636733 \pm 1.4\times 10^{-11} \;>\; 8,
+\end{equation}
+verified in dual quadrature resolution (\texttt{certifica\_paper8.py}) and an independent $30$-digit \texttt{mpmath} check. By strict monotonicity over Lewulis's admissible $3438$-tuple ($H(3\,438) \le 31\,140$), we obtain $H_2 \le H(3\,422) \le 31\,108$ within the reciprocal-product family.
+\end{theorem}
+
+Third, to connect the quasimodular detector $R(\tau)$ to spectral trace methods (Kuznetsov) and sieved Dirac operators~\cite{Arzeno2026P7}, we formalize the non-holomorphic completion $\widehat{R}$, exact rational shifted-convolution constants, and Vaughan's Dirichlet-ring identity in Lean~4.
+
+\begin{theorem}[Modular completion, rational shifted convolutions, and Vaughan identity; Lean~4 verified]\label{thm:lean}
+In \texttt{ConvolucaoRacionalVaughan.lean} (18 theorems, zero \texttt{sorry}, standard axioms):
+\begin{enumerate}
+  \item Under $E_2 \mapsto E_2^* = E_2 - \frac{3}{\pi y}$, $R(\tau)$ decomposes into pure-weight almost holomorphic modular forms $\widehat{R} = \widehat{R}_6 + \widehat{R}_4 + \widehat{R}_2 + \frac{11}{48}$ transforming with weights $(6, 4, 2, 0)$ under $S : \tau \mapsto -1/\tau$ (Lean verifies the algebraic homogeneity of each component, taking the weight-$2, 4, 6$ transformation laws of $E_2^*, E_4, E_6$ as hypotheses; the transformation itself is checked numerically).
+  \item For $f_{\mathrm{pure}}(n) = 5(\sigma_{-1}(n) - \sigma_{-3}(n)) \ge 0$, every $\pi^{2j}$ factor cancels identically in the shifted-convolution constants $C_R(P_k)$ of $\sum_{\gcd(n(n+2), P_k)=1} f_{\mathrm{pure}}(n) f_{\mathrm{pure}}(n+2) W(n/X) \sim C_R(P_k)(\int W)\, X$, yielding
+  \[
+    C_R(1) = \frac{2425}{256}, \qquad
+    C_R(2) = \frac{25}{68}, \qquad
+    C_R(6) = \frac{5155}{190\,281}, \qquad
+    C_R(30) = \frac{23\,034\,124}{4\,308\,025\,267},
+  \]
+  with $349\, C_R(6) < C_R(1)$.
+  \item In the Dirichlet convolution ring \texttt{ArithmeticFunction} $\mathbb{R}$, Vaughan's exact identity $g = (G + F*L - (F*G)*\zeta) - (F*\zeta - 1)*G'$ holds identically with $(F*\zeta - 1)(a) = 0$ for all $1 \le a \le U$, giving an exact three-channel decomposition of the Vaughan--Dirac trace and the chiral split of Selberg--Dirac.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:1725}: Literal Application of Lichtman's Proposition~5.2}
+
+In Li--Liu~\cite[\S6]{LiLiu2026}, the combinatorial inequality (formalized in Lean~4 in~\cite{Arzeno2026P6}) yields
+\begin{equation}\label{eq:12terms}
+  4\,\pi_{1,a}(x) \;\ge\; (3 t_1 + t_2 - 4 t_3 - t_4 - t_5 + t_6 + t_7 - 2 t_8 - t_9 - t_{10} - t_{11} - t_{12} + o(1))\,\frac{C x}{\log^2 x},
+\end{equation}
+for cuts satisfying $\frac{1}{18} < \alpha < \beta < \frac{1 - 3\beta}{3} < \gamma < \frac{1}{3}$, $\beta + \gamma > \frac{1}{3}$, and $2\beta + \gamma < \frac{4}{7}$, where $\tau = 1 - 1/a$. The six terms $T_1, T_2, T_4, T_5, T_6, T_7$ sieve the shifted-prime sequence $\mathscr{A} = \{p + 2 : p \le x\}$; in~\cite{Arzeno2026P6} we applied Wu's double sieve~\cite{Wu2004} at the uniform BFI level $4/7$.
+
+\subsection{Exact Reduction to Lichtman's Proposition~5.2}
+
+By Heath-Brown's identity ($k=3$) and Lichtman~\cite[Proof of Theorem~1.7 and Proposition~3.2]{Lichtman2023}, a modulus sequence $\lambda_q$ supported on $q \le x^\vartheta$ ($\vartheta < 2/3$) is an admissible distribution level for $\pi(x; q, -2)$ provided that for every $N = x^\nu$ with $\nu \in [\varepsilon, 1/3 + \varepsilon]$, $\lambda_q$ admits a triple factorization $q = q_1 q_2 q_3$ ($q_i \sim Q_i$, $Q_1 Q_2 Q_3 = x^\vartheta$) satisfying the four literal inequalities of \textbf{Proposition~5.2 of Lichtman~\cite{Lichtman2023}} (with $a = -2$ fixed, so $a^\theta = O(1)$, and Kim--Sarnak bound $\theta = \frac{7}{32}$):
+\begin{equation}\label{eq:prop52}
+  Q_1 < N x^{-\varepsilon}, \quad
+  N^2 Q_2 Q_3^2 < x^{1 - 8\varepsilon}, \quad
+  N Q_1 Q_2^5 Q_3^2 < x^{2 - 15\varepsilon}, \quad
+  (N Q_3 / Q_2)^{2\theta} N Q_1 Q_2^5 Q_3^2 < x^{2 - 15\varepsilon}.
+\end{equation}
+
+\begin{lemma}[Admissible level $\vartheta_{\mathrm{Lic}}(w)$ with one explicit factor $q_2 \sim x^w$]\label{lem:prop52_exact}
+Suppose $q = q_2 \cdot d$ with $q_2 \sim x^w$ fixed and $d$ weighted by an Iwaniec well-factorable sequence $\lambda_d^\pm$ of level $D = x^{\vartheta - w}$ (so $d = q_1 q_3$ for any $Q_1 Q_3 = D$ with $Q_1, Q_3 \ge 1$). Then~\eqref{eq:prop52} holds for \emph{every} $N = x^\nu \in [x^\varepsilon, x^{1/3+\varepsilon}]$ whenever $\vartheta < \vartheta_{\mathrm{Lic}}(w)$, where
+\begin{equation}\label{eq:th_lic_exact}
+  \vartheta_{\mathrm{Lic}}(w) :=
+  \begin{cases}
+    \vartheta_1(w), & \text{if } \vartheta_1(w) - w \ge \tfrac{1}{3}, \\[3pt]
+    \min\!\big(\vartheta_1(w),\, \tfrac{5}{3} - 4w,\, \tfrac{73}{48} - \tfrac{57}{16}w\big), & \text{if } \vartheta_1(w) - w < \tfrac{1}{3} \text{ and } w < \tfrac{1}{3}, \\[3pt]
+    0, & \text{if } \vartheta_1(w) - w < \tfrac{1}{3} \text{ and } w \ge \tfrac{1}{3},
+  \end{cases}
+\end{equation}
+with $\vartheta_1(w) := \min\!\big(\tfrac{1 + w}{2},\, 1 - \tfrac{3}{2}w,\, \tfrac{32 - 34w}{39}\big)$.
+\end{lemma}
+
+\begin{proof}
+Fix any $\nu \in (0, 1/3]$.
+\emph{Case 1 ($\nu \le \vartheta - w$, i.e.\ $N \le D$):} Choose $Q_1 = N x^{-\varepsilon}$ and $Q_3 = D / Q_1 \ge 1$ via well-factorability of $\lambda_d^\pm$. Then $Q_1 Q_3 = D = x^{\vartheta - w}$, and $\nu$ cancels identically from the remaining three inequalities of~\eqref{eq:prop52}:
+\[
+  2\vartheta - w < 1, \qquad
+  2\vartheta + 3w < 2, \qquad
+  (2 + 2\theta)\vartheta + (3 - 4\theta)w < 2.
+\]
+With $\theta = 7/32$, these are precisely $\vartheta < \vartheta_1(w)$ (which peaks at $w = \frac{25}{107} \approx 0.23364$ with $\vartheta_1 = \frac{66}{107} \approx 0.61682$). This level coincides with the one Lichtman obtains in his Propositions~6.1 and~6.6 (case $a = -2$, $\theta = 7/32$), where it is already combined with linear-sieve weights having fixed prime factors; what is new here is only its insertion into the twelve-term inequality of Li--Liu.
+
+\emph{Case 2 ($\vartheta - w < \nu \le 1/3$, i.e.\ $D < N \le x^{1/3}$):} This regime is vacuous if $\vartheta_1(w) - w \ge 1/3$. Otherwise take the trivial splitting $Q_1 = D = x^{\vartheta - w} < N$ and $Q_3 = 1$. The remaining inequalities of~\eqref{eq:prop52} are worst at $\nu = 1/3$, where they read:
+\[
+  \tfrac{2}{3} + w < 1 \iff w < \tfrac{1}{3}, \qquad
+  \tfrac{1}{3} + \vartheta + 4w < 2 \iff \vartheta < \tfrac{5}{3} - 4w,
+\]
+and $2\theta(\tfrac{1}{3} - w) + \tfrac{1}{3} + \vartheta + 4w < 2 \iff \vartheta < \tfrac{5}{3} - \tfrac{2\theta}{3} - (4 - 2\theta)w = \tfrac{73}{48} - \tfrac{57}{16}w$.
+\end{proof}
+
+\paragraph{Application to $T_4, T_5$ and $T_6, T_7$.}
+\begin{itemize}
+  \item In $T_4$ ($u \in [\alpha, 1/3]$) and $T_5$ ($u \in [\alpha, \gamma]$), the modulus is $q = p_1 d$ with $p_1 \sim x^u$ and upper-bound well-factorable weights $\lambda_d^+$. Pointwise in $u$, we take the sharpest of: Wu's double sieve at $4/7$ ($u \le 2/7$), Lemma~3.6 of~\cite{LiLiu2026}, and the linear sieve at level $\vartheta_{\mathrm{Lic}}(u)$ from Lemma~\ref{lem:prop52_exact} (which strictly beats $4/7$ throughout $u \in (1/7, 0.266)$).
+  \item In $T_6, T_7$, the modulus is $q = p_1 p_2 d$ with $p_1 \sim x^u$, $p_2 \sim x^v$, and lower-bound well-factorable weights $\lambda_d^-$ of level $D = x^{\vartheta - u - v}$. Setting $q_2 = p_1 p_2$ ($w = u + v$) leaves pure well-factorable $d$. Setting $q_2 = p_2$ ($w = v$) leaves $p_1 d$, which is well-factorable of level $p_1 D$ whenever $p_1 \le D \iff 2u + v \le \vartheta_{\mathrm{Lic}}(v)$ (since any $A C = p_1 D$ has either $A \ge p_1$ or $C \ge p_1$). Symmetrically, $q_2 = p_1$ is valid whenever $u + 2v \le \vartheta_{\mathrm{Lic}}(u)$. We take the pointwise maximum of Wu at $4/7$ and these strictly valid Lemma~\ref{lem:prop52_exact} choices.
+  \item In $T_1, T_2$, we remain conservatively at Wu's double sieve~\cite{Wu2004} at level $4/7$.
+\end{itemize}
+
+\subsection{Dual-Resolution Numerical Certification}
+
+With exact rational cuts $(\alpha, \beta, \gamma) = \big(\frac{89}{1000}, \frac{143}{1000}, \frac{11}{40}\big) = (0.089, 0.143, 0.275)$ (checking $\beta + \gamma = 0.418 > 1/3$ and $2\beta + \gamma = 0.561 < 4/7$), \texttt{certifica\_paper8.py} evaluates all 12 terms at two Gauss--Legendre resolutions ($n_{2\mathrm{D}} = 64, n_{4\mathrm{D}} = 22$ vs.\ $96, 30$), obtaining the margins of Table~\ref{tab:routeB} with discrepancy $1.33\times 10^{-6}$ ($900\times$ smaller than the margin at $a = 1.725$ and $15\,200\times$ smaller at $a = 1.726$). This quadrature is numerical (floating point at two resolutions), not interval arithmetic; the same applies to the $H_2$ computation of Section~3. The rigorous statement of Theorem~\ref{thm:1725} rests instead on the directed-rounding certificate of Section~\ref{sec:cert}, whose lower bounds are listed in the last column of Table~\ref{tab:routeB}.
+
+\subsection{Rigorous certificate with directed rounding}\label{sec:cert}
+
+The script \texttt{certificado\_p8.py} (sharing its engine with \texttt{certificado\_goldbach.py}) bounds each of the twelve terms of~\eqref{eq:12terms}, with exactly the level choices described above, from the side required by its sign.
+\begin{itemize}
+  \item \emph{Sieve functions.} $e^{\gamma}$ is enclosed in \texttt{mpmath.iv}. The linear-sieve functions $F, f$ (step $2^{-17}$, $s \le 32$) and Buchstab's function $\omega$ (step $2^{-14}$) are tabulated by monotone integration of their delay-differential equations, every floating-point operation being rounded outward (\texttt{nextafter}); we use that $F$ is decreasing, $f$ increasing and $|\omega'| \le 1$. The enclosure width at $s = 10$ is $3.5 \times 10^{-6}$.
+  \item \emph{Cells.} Each integral is a sum over cells of an exact measure (enclosed in \texttt{mpmath.iv} at the nodes) times a monotone bound of the integrand, with a cell-wise lower bound for the levels $\theta(\nu)$ of~\cite[Lemma~3.4]{LiLiu2026}, $\vartheta_{\mathrm{Lic}}$ of Lemma~\ref{lem:prop52_exact} and $Q_1$ of~\cite[Lemma~3.6]{LiLiu2026}; each validity condition is required on the whole cell. Terms entering with a plus sign use only cells inside the domain, terms entering with a minus sign every cell meeting it. In the four-dimensional terms $t_{11}, t_{12}$ the cells on the diagonals use the exact measure of the ordered region, e.g.\ $\iint_{a \le t_3 \le t_4 \le b} \frac{dt_3\, dt_4}{t_3 t_4} = \frac12 \log^2(b/a)$ and $\iint_{a \le t_1 \le t_2 \le b} \frac{dt_1\, dt_2}{t_1 t_2^2} = \frac1a - \frac{1 + \log(b/a)}{b}$.
+  \item \emph{Wu's input.} By~\cite[(3.2)]{Wu2004}, $A(s) = sF(s)/2e^{\gamma}$ and $a(s) = sf(s)/2e^{\gamma}$, so the double sieve replaces $F, f$ by $F(s) - \frac{2e^{\gamma}}{s} H(s)$ and $f(s) + \frac{2e^{\gamma}}{s} h(s)$. We use $H(2.1) \ge 0.0287118$ and $H(s_i) \ge \Psi_2(s_i)$ from Table~2 of~\cite{Wu2004} (twin primes, level $4/7$), which holds by its Proposition~4 because $\Xi_2 \ge 0$ and $H \ge 0$; the monotonicity of $H$ and $h$ (its Corollary~1); and its Proposition~2, iterated for $h$ and, as in Paper~6, for $H$ on $s \ge 3$. This removes the transcription caveat of the previous version.
+\end{itemize}
+In the regime of Lemma~\ref{lem:prop52_exact}, where composite $q_2 = p_1 p_2$ is allowed, the certified lower bounds for the normalized margin are $+0.46733$ ($a = 1.750$), $+0.24229$ ($1.738$), $+0.09110$ ($1.730$), $+0.03415$ ($1.727$) and $+0.01514$ ($1.726$), while $a = 1.725$ gives $-0.00389$ and is not certified. In the prime-only-$q_2$ regime the bounds are $+0.01798$ at $a = 1.727$ and $-0.00103$ at $a = 1.726$. The certified term bounds enclose the quadrature values of Table~\ref{tab:routeB} on the correct side (for instance $t_6 \ge 0.696965$ against $0.697262$, and $t_{12} \le 0.195668$ against $0.195462$). Combining $a = 1.726$ ($\tau = 1 - 1/1.726 = 0.42063$) with the Lean-verified bound $3p\, r(pq) > 10(pq)^3$ of~\cite{Arzeno2026P6} proves~\eqref{eq:band_gap} with exponent $3 - 0.42063 = 2.57937$.
+
+The certificate covers the numerical inequality only. The analytic inputs it takes as given are Lemma~\ref{lem:prop52_exact} with an outer prime factor in $T_4$--$T_7$, Wu's double sieve at level $4/7$ inside these terms~\cite{Arzeno2026P6}, and the use in $t_8$--$t_{10}$ of the largest of the levels $\theta(u)$, $\theta(v)$, $\theta(1-u-v)$ of~\cite[Lemma~3.4]{LiLiu2026}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Margins for $4\pi_{1,a}(x) / (C x / \log^2 x)$ at $(\alpha, \beta, \gamma) = (0.089, 0.143, 0.275)$ using literal Lichtman Prop.~5.2 + Wu~(2004): dual-resolution Gauss--Legendre quadrature (columns 3--4; the two resolutions differ by $1.33\times 10^{-6}$ in every row) and the rigorous lower bound of Section~\ref{sec:cert} (column 5). Individual quadrature terms at $a = 1.727$ ($n_{2\mathrm{D}}=96$): $t_1 = 6.308351$, $t_2 = 3.844123$, $t_3 = 1.183658$, $t_4 = 8.721407$, $t_5 = 7.176974$, $t_6 = 0.697262$, $t_7 = 1.586564$, $t_8 = 0.238591$, $t_9 = 1.888047$, $t_{10} = 1.782925$, $t_{11} = 0.037129$, $t_{12} = 0.195462$ (only $t_3$ depends on $a$, rising to $1.193167$ at $a = 1.725$).}
+\label{tab:routeB}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$a$ & $\tau = 1 - 1/a$ & Margin ($n=64$) & Margin ($n=96$) & Rigorous bound & Status / comparison \\
+\midrule
+$1.750$ & $0.42857$ & $+0.472419$ & $+0.472418$ & $\ge +0.46733$ & vs.\ Li--Liu ($+0.14488$) \\
+$1.738$ & $0.42463$ & $+0.247384$ & $+0.247383$ & $\ge +0.24229$ & vs.\ Paper~6 ($+0.01334$) \\
+$1.730$ & $0.42197$ & $+0.096190$ & $+0.096188$ & $\ge +0.09110$ & certified \\
+$1.727$ & $0.42096$ & $+0.039245$ & $+0.039244$ & $\ge +0.03415$ & certified \\
+$\mathbf{1.726}$ & $\mathbf{0.42063}$ & $\mathbf{+0.020234}$ & $\mathbf{+0.020232}$ & $\mathbf{\ge +0.01514}$ & \textbf{Theorem~\ref{thm:1725}} \\
+$1.725$ & $0.42029$ & $+0.001207$ & $+0.001205$ & $\ge -0.00389$ & quadrature only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:H2}: Multi-Profile Fractional Bound for $H_2$}
+
+For $F(t)$ of the multi-profile form~\eqref{eq:F_multi} supported on $\sum_{i=1}^k t_i \le 1 + \varepsilon$, the $k$-dimensional Maynard--Tao integrals $I(F)$ and $J(F)$ reduce exactly via 1D inverse Laplace transform (Bromwich contour at the saddle $\sigma_{pq} > 0$) to quadratic forms $c^\top I c$ and $c^\top (k J) c$ on $\mathbb{R}^{5(d+1)}$ ($d = \deg Q_j = 10$, dimension $55$), where the Laplace kernel
+\[
+  U_{p,q}(s) = \int_0^\infty e^{-s y} (1 + a_p y)^{-\gamma_p}(1 + a_q y)^{-\gamma_q}\, dy
+\]
+is evaluated without oscillation by Cauchy contour rotation $y = e^u / s$ ($u \in [-36, 4.2]$, 420 nodes; verified to relative error $2.13\times 10^{-14}$ against 30-digit \texttt{mpmath} quadrature), and the shifted Legendre integrals $G_{p,m}(z) = \int_0^z P_m(2(z-y)/(1+\varepsilon) - 1)(1+a_p y)^{-\gamma_p}\, dy$ are evaluated to machine precision via the exact logarithmic substitution $1 + a_p y = (1 + a_p z)^u$ ($80$-node Gauss--Legendre).
+
+Choosing the five exact rational ridge profiles
+\[
+  (\alpha_j, \gamma_j) \in \{(1.2002, 0.92),\; (1.0816, 0.96),\; (0.9748, 1.00),\; (0.8785, 1.04),\; (0.7917, 1.08)\}
+\]
+with $a_j = \alpha_j k \log k$, $\varepsilon = 19/5000 = 0.0038$, and $d = 10$, we extract the regularized eigenvector ($10^{-9}$ threshold) at $k = 3\,422$ and round it to a fixed rational vector $c_{\mathrm{rat}} \in \mathbb{Q}^{55}$. Evaluating the fixed Rayleigh quotient $R(c_{\mathrm{rat}}) = \frac{c_{\mathrm{rat}}^\top (k J) c_{\mathrm{rat}}}{c_{\mathrm{rat}}^\top I c_{\mathrm{rat}}}$ eliminates any possibility of spurious eigenvalues:
+\begin{itemize}
+  \item $I(c_{\mathrm{rat}}) = 6.0526\times 10^{-4}$ (well-conditioned);
+  \item $(n_\omega, n_t) = (2600, 220)$: $R(c_{\mathrm{rat}}) = 8.0000636733$;
+  \item $(n_\omega, n_t) = (4000, 280)$: $R(c_{\mathrm{rat}}) = 8.0000636733$, difference $1.39\times 10^{-11}$ ($4.6\times 10^6$ times smaller than the excess $+6.37\times 10^{-5}$ over $8$).
+\end{itemize}
+Because any admissible $3438$-tuple (such as Lewulis's tuple of diameter $31\,140$) has all elements of the same parity modulo~$2$, deleting its $16$ largest elements leaves an admissible $3422$-tuple of diameter at most $31\,140 - 32 = 31\,108$ (and $\approx 30\,970$ in practice), establishing Theorem~\ref{thm:H2}. Figure~\ref{fig:p8}(c) displays the $k$-sweep from $3\,420$ to $3\,438$ against Lewulis's single-profile curve.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_paper8_records.png}
+\caption{Master certification plots for Paper~8 (\texttt{certifica\_paper8.py}).
+(a)~Literal Lichtman Proposition~5.2 distribution level $\vartheta_{\mathrm{Lic}}(w)$ ($\theta = 7/32$) vs.\ BFI $4/7$, showing the gain window $w \in (1/7, 0.266)$ peaking at $(25/107, 66/107)$ and the Case-2 cutoff above $w = 0.264$.
+(b)~Unconditional lower-bound margin for $4\pi_{1,a}(x)$: Li--Liu ($1.750$), Paper~6 ($1.738$), and this paper (quadrature margin positive to $1.725$; Section~\ref{sec:cert} certifies $1.726$ with directed rounding; the panel predates that certificate).
+(c)~Route~A sweep for $H_2$: 5 fractional profiles reduce Lewulis's $k = 3\,438$ to $k = 3\,422$ ($R(c_{\mathrm{rat}}) = 8.000064$).
+(d)~Exact rational shifted-convolution constants $C_R(P_k)$ vs.\ smooth Kuznetsov remainder $|E_{\mathrm{Kuz}}(P_k)|$ at $X = 120\,000$ ($7\,200\times$ drop at $P = 6$).}
+\label{fig:p8}
+\end{figure}
+
+\section{Modular Completion $\widehat{R}$, Rational Shifted Convolutions, and Lean~4}
+
+For the quasimodular prime detector $R(\tau) = \sum_{n \ge 1} r(n) q^n$ of~\cite{CIO2024,Arzeno2026P6}, replacing $E_2(\tau)$ by its non-holomorphic modular completion $E_2^*(\tau) = E_2(\tau) - \frac{3}{\pi y}$ decomposes $\widehat{R} = \widehat{R}_6 + \widehat{R}_4 + \widehat{R}_2 + \frac{11}{48}$ into pure-weight $(6, 4, 2, 0)$ almost holomorphic modular forms on $\mathrm{SL}_2(\mathbb{Z})$ (verified numerically to $8.7\times 10^{-19}$ under $\tau \mapsto -1/\tau$).
+
+On the integer line, $r(n) r(n+2)$ expands into four classical divisor shifted convolutions $\sigma_a(n)\sigma_b(n+2)$ for $(a,b) \in \{(1,1),(1,3),(3,1),(3,3)\}$~\cite{Ingham1927,Halberstam1957}. For the normalized kernel $f_{\mathrm{pure}}(n) = 5(\sigma_{-1}(n) - \sigma_{-3}(n)) \ge 0$, the asymptotic constants $C_{a,b}(2) = \frac{\zeta(a+1)\zeta(b+1)}{\zeta(a+b+2)}(1 + 2^{-(a+b+1)})$ lose all powers of $\pi$ identically:
+\[
+  C_{1,1}(2) = \frac{45}{16}, \qquad C_{1,3}(2) = \frac{231}{128}, \qquad C_{3,3}(2) = \frac{301}{256}, \qquad
+  C_R(1) = 25(C_{1,1} - 2C_{1,3} + C_{3,3}) = \frac{2425}{256}.
+\]
+Imposing a primorial block $\gcd(n(n+2), P_k) = 1$ replaces each local Euler factor $F_p$ by $(p-2)/p$ ($1/2$ for $p = 2$), preserving exact rationality: $C_R(2) = \frac{25}{68}$, $C_R(6) = \frac{5155}{190\,281}$, and $C_R(30) = \frac{23\,034\,124}{4\,308\,025\,267}$. For a $C^\infty_c$ bump $W(n/X)$ at $X = 120\,000$, blocking $P = 6$ ($n \equiv 5 \pmod 6$) eliminates the even-integer constant residue and drops the smooth Kuznetsov remainder $|E_{\mathrm{Kuz}}|$ by $7\,200\times$ (from $0.14456$ to $2.0\times 10^{-5}$, $800\times$ below the twin-prime vs.\ balanced-$EE$ deficit $0.01678$), before rising again with the $\Gamma_0(P_k^2)$ level at $P_k = 30, 2310$ (Figure~\ref{fig:p8}(d)).
+
+All 18 algebraic, rational-cancellation, modular-transformation, and Vaughan-Dirichlet identities are formally verified in \texttt{ConvolucaoRacionalVaughan.lean} (330 lines, Mathlib \texttt{v4.32.2}, exit code $0$, zero warnings, zero \texttt{sorry}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]}), summarized in Table~\ref{tab:lean8}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Summary of the 18 Lean~4 theorems verified in \texttt{ConvolucaoRacionalVaughan.lean} (0 \texttt{sorry}).}
+\label{tab:lean8}
+\begin{tabular}{@{}p{6.6cm}p{8.8cm}@{}}
+\toprule
+Lean~4 declaration & Verified mathematical content \\
+\midrule
+\texttt{r\_shifted\_product\_expand}, \texttt{f\_pure\_nonneg}, \texttt{f\_pure\_prime\_val} & 4-channel expansion of $r(n)r(n+2)$; $f_{\mathrm{pure}}(n) \ge 0$; value at primes \\
+\texttt{C11\_/C13\_/C33\_rational\_pi\_cancel} & Literal cancellation of $\pi^4, \pi^6, \pi^8$ in $\mathbb{R}$ ($\frac{45}{16}, \frac{231}{128}, \frac{301}{256}$) \\
+\texttt{CR\_level1\_exact}, \texttt{CR\_blocked\_exact\_2/6/30} & Exact rational constants $\frac{2425}{256}, \frac{25}{68}, \frac{5155}{190281}, \frac{23034124}{4308025267}$ \\
+\texttt{CR\_strictly\_decreasing\_chain} & $C_R(30) < C_R(6) < C_R(2) < C_R(1)$ and $349\, C_R(6) < C_R(1)$ \\
+\texttt{R6\_/R4\_/R2\_hat\_modular}, \texttt{R\_hat\_mixed\_modular} & Homogeneity of $\widehat{R}_6, \widehat{R}_4, \widehat{R}_2$ given the transformation laws of $E_2^*, E_4, E_6$ under $\tau \mapsto -1/\tau$ (taken as hypotheses) \\
+\texttt{vaughan\_dirichlet\_identity}, \texttt{vaughan\_typeII\_support\_gt\_U} & Exact Vaughan identity in \texttt{ArithmeticFunction} $\mathbb{R}$ and Type-II support \\
+\texttt{vaughan\_dirac\_three\_channels}, \texttt{selberg\_dirac\_chiral\_split} & Three-channel Vaughan trace and chiral split of Selberg--Dirac \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Arzeno2026P2}
+L.~Arzeno, \emph{Quasimodular Polynomial Floor, Hyperbolic Sierpi\'nski Zeros, and the Twin-Prime Detector $G(q)$}, Zenodo preprint (2026), \href{https://doi.org/10.5281/zenodo.24697952}{doi:10.5281/zenodo.24697952}.
+
+\bibitem{Arzeno2026P6}
+L.~Arzeno, \emph{Primorial-Blocked Quasimodular Zeros, Asymptotic Phase Horizons, and an Unconditional Band Gap for the Prime Detector $r(p+2)$ via Wu's Double Sieve}, Zenodo preprint (2026), \href{https://doi.org/10.5281/zenodo.24716825}{doi:10.5281/zenodo.24716825}.
+
+\bibitem{Arzeno2026P7}
+L.~Arzeno, \emph{A Discrete Twin-Prime Dirac Operator: Exact Liouville Chirality, Cubic Spectral Isolation of Twin Primes, and Perron--Frobenius Amplification over Semiprimes}, Zenodo preprint (2026), \href{https://doi.org/10.5281/zenodo.24720040}{doi:10.5281/zenodo.24720040}.
+
+\bibitem{BFI1986}
+E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math.\ \textbf{156} (1986), 203--251.
+
+\bibitem{Chen1973}
+J.~R.~Chen, \emph{On the representation of a large even integer as the sum of a prime and the product of at most two primes}, Sci.\ Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{CIO2024}
+W.~Craig, J.-W.~van Ittersum, and K.~Ono, \emph{Integer partitions detect the primes}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{121} (2024), e2409417121.
+
+\bibitem{Halberstam1957}
+H.~Halberstam, \emph{An asymptotic formula in the theory of numbers}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{84} (1957), 338--351.
+
+\bibitem{Ingham1927}
+A.~E.~Ingham, \emph{Some asymptotic formulae in the theory of numbers}, J.\ London Math.\ Soc.\ \textbf{2} (1927), 202--208.
+
+\bibitem{Lewulis2026}
+D.~Lewulis, \emph{Clusters of primes revisited}, arXiv:2610.41113 (2026).
+
+\bibitem{LiLiu2026}
+J.~Li and J.~Liu, \emph{Theorem $(1 + 1.9)$ on the Goldbach conjecture}, arXiv:2606.05224 (2026).
+
+\bibitem{Lichtman2023}
+J.~D.~Lichtman (with appendix by S.~Drappeau), \emph{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier}, arXiv:2309.08522 (2023).
+
+\bibitem{Polymath8b}
+D.~H.~J.~Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes}, Res.\ Math.\ Sci.\ \textbf{1} (2014), Art.~12.
+
+\bibitem{Wu2004}
+J.~Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem}, Acta Arith.\ \textbf{114} (2004), 215--273.
+
+\end{thebibliography}
+
+\end{document}
