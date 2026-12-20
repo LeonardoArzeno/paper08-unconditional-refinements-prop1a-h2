@@ -49,46 +49,50 @@ quasimodular prime detectors, directed-rounding certification, Lean 4}
 \begin{abstract}
 We establish four unconditional advances in analytic number theory connected to
 twin primes, binary Goldbach representations, bounded prime gaps, and
-prime-detecting quasimodular forms (version 3.0, superseding v2.3, Zenodo
+prime-detecting quasimodular forms (version~3.1, superseding v3.0, Zenodo
+\texttt{10.5281/zenodo.25453168}, and v2.3, Zenodo
 \texttt{10.5281/zenodo.24801006}):
 \begin{enumerate}
-  \item \emph{Unconditional Proposition $(1 - 1.713)$ (and Wu-free $(1 - 1.714)$)
-  with sharpened band gap for $r(p+2)$:} Upgrading the twelve-term Li--Liu
-  inequality (\texttt{arXiv:2606.05224}, $(1 - 1.75)$) and our v2.3 bound
-  $(1 - 1.726)$ from Lichtman's $\theta = 7/32$ dispersion estimate to
-  Pascadi's fixed-shift dispersion estimates (\texttt{arXiv:2505.00653v2},
-  Propositions~4.4 and~5.2 and Theorem~5.4, eliminating $\theta = 7/32 \to 0$)
-  together with our continuum $Q_3 = 1$ double well-factorable level
-  $\bvartheta_{\mathrm{tw}}^{(Q_3=1)}(\sigma) = \min((2+3\sigma)/5, 1-\sigma)$
-  and strict $\cD^-(D)$ three-prime envelopes, we certify \textbf{Proposition
-  $(1 - 1.714)$} completely without Wu's double sieve (margin $\ge +0.016019$,
-  prime-only $q_2$) and \textbf{Proposition $(1 - 1.713)$} with Wu's double
-  sieve invoked strictly at level $4/7$ (margin $\ge +0.002054$, prime-only
-  $q_2$) via outward-rounded interval arithmetic (\texttt{certificado\_p8\_v3.py}).
-  Consequently, for $\gg x/\log^2 x$ primes $p \le x$, the quasimodular prime
-  detector $r(p+2)$ satisfies the dichotomous band gap $r(p+2) = 0$ or
+  \item \emph{Unconditional, Wu-free Proposition $(1 - 1.713)$ with sharpened
+  band gap for $r(p+2)$:} Upgrading the twelve-term Li--Liu inequality
+  (\texttt{arXiv:2606.05224}, $(1 - 1.75)$) and our v2.3 bound $(1 - 1.726)$
+  to Pascadi's fixed-shift dispersion estimates (\texttt{arXiv:2505.00653v2},
+  Propositions~4.4, 5.2, and~5.5 and Theorem~5.4) via an explicit box-level
+  equidistribution lemma on $\cD^{\mathrm{well}}_s(D)$
+  (Lemma~\ref{lem:box_dwell}, replacing v3.0's ad-hoc explicit-$q_2$ route and
+  correcting its Case~2 cap on $w > 4/15$), together with our continuum
+  $Q_3 = 1$ double well-factorable level
+  $\bvartheta_{\mathrm{tw}}^{(Q_3=1)}(\sigma) = \min((2+3\sigma)/5, 1-\sigma)$,
+  we certify \textbf{Proposition $(1 - 1.713)$} completely without Wu's double
+  sieve (margin $\ge +0.006895$; and $\ge +0.011754$ with Wu invoked strictly
+  at level $4/7$) via outward-rounded interval arithmetic
+  (\texttt{certificado\_p8\_v3.py}). Consequently, for $\gg x/\log^2 x$ primes
+  $p \le x$, the quasimodular prime detector $r(p+2)$ satisfies the Wu-free
+  dichotomous band gap $r(p+2) = 0$ or
   $r(p+2) > \frac{10}{3}(p+2)^{2.58377}$ (improving v2.3's $2.57937$).
-  \item \emph{Unconditional Goldbach Proposition $(1 + 1.790)$ (Wu-free,
-  prime-only $q_2$):} Closing all analytic hypotheses of the Goldbach
-  twelve-term inequality via a self-contained degenerate-factorization lemma
-  ($D/(Ab) < 1$ for all $\alpha \in [0, 1]$), Lichtman's Goldbach-uniform
-  estimates (\texttt{arXiv:2309.08522}, Propositions~5.2, 6.1, and~6.6), our
-  $Q_3 = 1$ double well-factorable level $1 - \sigma$ in the semiprime term
-  $g_3$, and certified Type~II switching ($C_{\mathrm{sw}}^{\mathrm{GB}} \le 3.4421$),
-  we certify \textbf{Goldbach Proposition $(1 + 1.790)$} unconditionally with
-  outward-rounded margin $\ge +0.014879$, improving Li--Liu's $(1 + 1.90)$ by
-  $0.110$ with no Wu table and no composite-$q_2$ assumption.
+  \item \emph{Unconditional Goldbach Proposition $(1 + 1.788)$ (Wu-free):}
+  Combining our box-level $\cD^{\mathrm{well}}_s(D)$ lemma
+  (Lemma~\ref{lem:box_dwell}) and self-contained degenerate-factorization lemma
+  ($D/(Ab) < 1$ for all $\alpha \in [0, 1]$) with Lichtman's Goldbach-uniform
+  estimates (\texttt{arXiv:2309.08522}, Propositions~3.2, 5.2, 6.1, and~6.6 and
+  Lemma~3.4), our $Q_3 = 1$ double well-factorable level $1 - \sigma$ in the
+  semiprime term $g_3$, and certified Type~II switching
+  ($C_{\mathrm{sw}}^{\mathrm{GB}} \le 3.4421$), we certify \textbf{Goldbach
+  Proposition $(1 + 1.788)$} unconditionally with outward-rounded margin
+  $\ge +0.024529$ (and $\ge +0.097087$ at $a = 1.790$), improving Li--Liu's
+  $(1 + 1.90)$ by $0.112$ completely without Wu's double sieve.
   \item \emph{Multi-profile fractional bound for $H_2$:} In Lewulis's
-  reciprocal-product family (\cite{Lewulis2026}, $k = 3\,438$), a
-  five-profile fractional mixture on a rational vector
-  $c_{\mathrm{rat}} \in \mathbb{Q}^{55}$ achieves ratio
-  $R(c_{\mathrm{rat}}) = 8.0000636733 > 8$, reducing the tuple size by $16$ to
-  $k = 3\,422$ and yielding $H_2 \le H(3\,422) \le 31\,108$ in this family.
-  \item \emph{Modular completion $\widehat{R}$, exact rational shifted
-  convolutions, and Lean~4 verification:} All $18$ algebraic, modular, and
-  Vaughan--Dirichlet identities for $R(\tau)$ and its primorial-blocked
-  shifted-convolution constants $C_R(1) = \frac{2425}{256}$,
-  $C_R(2) = \frac{25}{68}$, $C_R(6) = \frac{5155}{190\,281}$, and
+  reciprocal-product family (\cite{Lewulis2026}, $k = 3\,438$, alongside the
+  overall bound $H_2 \le 20\,370$ cited there), a five-profile fractional
+  mixture on a rational vector $c_{\mathrm{rat}} \in \mathbb{Q}^{55}$ achieves
+  ratio $R(c_{\mathrm{rat}}) = 8.0000636733 > 8$, reducing the tuple size by
+  $16$ to $k = 3\,422$ and yielding $H_2 \le H(3\,422) \le 31\,108$ within the
+  reciprocal-product family.
+  \item \emph{Algebraic weight-homogeneity of $\widehat{R}$, rational shifted
+  convolutions, and Lean~4 verification:} All $18$ algebraic polynomial,
+  Vaughan--Dirichlet, and closed-form shifted-convolution constant identities
+  for $R(\tau)$ and $C_R(1) = \frac{2425}{256}$, $C_R(2) = \frac{25}{68}$,
+  $C_R(6) = \frac{5155}{190\,281}$, and
   $C_R(30) = \frac{23\,034\,124}{4\,308\,025\,267}$ are formally verified in
   Lean~4 (\texttt{ConvolucaoRacionalVaughan.lean}, zero \texttt{sorry}).
 \end{enumerate}
@@ -100,12 +104,13 @@ prime-detecting quasimodular forms (version 3.0, superseding v2.3, Zenodo
 \section{Introduction and Main Results}\label{sec:intro}
 % ============================================================================
 
-This paper (version~3.0, superseding v2.3~\cite{Arzeno2026P8v23}) delivers two
-strengthened unconditional improvements over the 2026 Chen-type benchmarks of
-Li and Liu~\cite{LiLiu2026} (\texttt{arXiv:2606.05224})---for both fixed-shift
-Proposition~$(1 - a)$ and Goldbach Proposition~$(1 + a)$---together with our
-multi-profile fractional improvement over Lewulis~\cite{Lewulis2026} for $H_2$
-and a Lean~4 formalization of rational shifted convolutions for the
+This paper (version~3.1, superseding v3.0 and v2.3~\cite{Arzeno2026P8v23})
+delivers two strengthened unconditional improvements over the 2026 Chen-type
+benchmarks of Li and Liu~\cite{LiLiu2026} (\texttt{arXiv:2606.05224})---for
+both fixed-shift Proposition~$(1 - a)$ and Goldbach Proposition~$(1 + a)$---together
+with our multi-profile fractional improvement over Lewulis~\cite{Lewulis2026}
+within the reciprocal-product family for $H_2$ and a Lean~4 formalization of
+algebraic identities and rational shifted-convolution constants for the
 quasimodular prime detector $r(n) = 5[(n^2 - n + 1)\sigma_1(n) - \sigma_3(n)]$
 of Craig--van Ittersum--Ono~\cite{CIO2024} and~\cite{Arzeno2026P2,Arzeno2026P6}.
 
@@ -123,59 +128,67 @@ Wu's double sieve at level $4/7$, and in v2.3~\cite{Arzeno2026P8v23} we reached
 $(1 - 1.726)$ using Lichtman's $\theta = 7/32$ dispersion estimate in $T_4$--$T_7$
 while leaving $T_1, T_2$ at $4/7$ and $T_8$--$T_{12}$ at Li--Liu's Lemma~3.4.
 
-In this v3.0 revision we eliminate every remaining open analytic hypothesis of
-the v2.3 certificate (including composite $q_2 = p_1 p_2$ and the degenerate
-factorization case $D/(Ab) < 1$ for $\alpha = 1$), replace Lichtman's
-$\theta = 7/32$ bound in the fixed-shift problem by Pascadi's $\theta = 0$
-estimates~\cite{Pascadi2025} across all twelve terms (together with our
-$Q_3 = 1$ double well-factorable level on $[1/3, 0.495]$), and prove the
-companion Goldbach theorem breaking below $1.80$ unconditionally.
+In this v3.1 revision we replace v3.0's ad-hoc explicit-$q_2$ route (whose
+Case~2 cap $5/3 - 4w$ on $w \in (4/15, 1/3)$ conflicted with
+Pascadi~\cite[eq.~(4.15)]{Pascadi2025} and omitted the Heath-Brown Type~I
+reduction) with an explicit, self-contained box-level equidistribution lemma on
+$\cD^{\mathrm{well}}_s(D)$ (Lemma~\ref{lem:box_dwell}), derived directly from
+the Heath-Brown decomposition~\cite[Section~3]{Lichtman2023},
+Lichtman~\cite[Lemma~5.3 and Proposition~5.4]{Lichtman2022},
+Pascadi~\cite[Propositions~4.4 and~5.5]{Pascadi2025}, and
+Lichtman~\cite[Propositions~5.2 and~6.1]{Lichtman2023} plus
+Lemma~\ref{lem:degenerate}. Eliminating the explicit-$q_2$ route not only
+closes that proof gap cleanly, but also strengthens the unconditional
+thresholds to Wu-free $(1 - 1.713)$ for twins and Wu-free $(1 + 1.788)$ for
+Goldbach.
 
-\begin{theorem}[Unconditional Proposition $(1 - 1.713)$ and Wu-free $(1 - 1.714)$]\label{thm:twins}
+\begin{theorem}[Unconditional Wu-free Proposition $(1 - 1.713)$]\label{thm:twins}
 Let $C := 2\prod_{p>2}(1 - (p-1)^{-2})$. Both statements hold unconditionally
 and are certified by outward-rounded interval arithmetic
-(\texttt{certificado\_p8\_v3.py}, Section~\ref{sec:cert}) with strictly
-prime-only $q_2$ and rational cuts
-$(\alpha, \beta, \gamma) = (\frac{89}{1000}, \frac{143}{1000}, \frac{11}{40})$:
+(\texttt{certificado\_p8\_v3.py}, Section~\ref{sec:cert}) via
+Lemma~\ref{lem:box_dwell} with rational cuts
+$(\alpha, \beta, \gamma) = (\frac{89}{1000}, \frac{143}{1000}, \frac{11}{40})$
+(obeying $2\beta + \gamma = 0.561 < 4/7$):
 \begin{enumerate}
   \item[(a)] \textup{(Completely Wu-free, pure Pascadi).} Proposition
-  $(1 - 1.714)$ holds unconditionally with certified lower bound
-  $4\pi_{1, 1.714}(x)/(C x/\log^2 x) \ge +0.016019 - o(1)$, yielding
-  $\pi_{1, 1.714}(x) > 0.0040\, C x/\log^2 x$ for all large $x$.
-  \item[(b)] \textup{(Pascadi + Wu strictly at level $4/7$).} Proposition
   $(1 - 1.713)$ holds unconditionally with certified lower bound
-  $4\pi_{1, 1.713}(x)/(C x/\log^2 x) \ge +0.002054 - o(1)$, yielding
-  $\pi_{1, 1.713}(x) > 0.0005\, C x/\log^2 x$ for all large $x$ (and at v2.3's
-  benchmark $a = 1.726$, the certified margin rises $16.6\times$ from $+0.0151$
-  to $+0.2506$).
+  $4\pi_{1, 1.713}(x)/(C x/\log^2 x) \ge +0.006895 - o(1)$, yielding
+  $\pi_{1, 1.713}(x) > 0.0017\, C x/\log^2 x$ for all large $x$ (and at
+  $a = 1.714$, margin $\ge +0.026108$; at v2.3's benchmark $a = 1.726$,
+  margin $\ge +0.255444$).
+  \item[(b)] \textup{(Pascadi + Wu strictly at level $4/7$).} Invoking Wu's
+  Table~2 strictly at level $4/7$ increases the certified margin for
+  Proposition $(1 - 1.713)$ to $\ge +0.011754 - o(1)$, yielding
+  $\pi_{1, 1.713}(x) > 0.0029\, C x/\log^2 x$ for all large $x$.
 \end{enumerate}
-Consequently, for $\gg x/\log^2 x$ primes $p \le x$, the quasimodular prime
-detector $r(p+2)$ satisfies the unconditional dichotomous band gap
+Consequently, completely without Wu's double sieve, for $\gg x/\log^2 x$ primes
+$p \le x$ the quasimodular prime detector $r(p+2)$ satisfies the unconditional
+dichotomous band gap
 \begin{equation}\label{eq:band_gap}
   r(p+2) = 0 \qquad \text{or} \qquad r(p+2) > \frac{10}{3}\,(p+2)^{2.58377}
 \end{equation}
-(exponent $3 - \tau$ with $\tau = 1 - 1/1.713 = 0.41623$; or $2.58343$
-completely without Wu's table).
+(exponent $3 - \tau$ with $\tau = 1 - 1/1.713 = 0.41623$).
 \end{theorem}
 
-\begin{theorem}[Unconditional Goldbach Proposition $(1 + 1.790)$]\label{thm:goldbach}
+\begin{theorem}[Unconditional Goldbach Proposition $(1 + 1.788)$]\label{thm:goldbach}
 For even $N$, let $\fS(N) := \prod_{p>2}\frac{p(p-2)}{(p-1)^2}
 \prod_{p \mid N,\, p>2}\frac{p-1}{p-2}$ denote the Goldbach singular series,
 and let $G_{1,a}(N)$ count representations $N = p + r q$ ($p$ prime, $r = 1$ or
 prime, $q$ prime, $r \le q^{a-1}$). Combining Lichtman's Goldbach-uniform
 dispersion estimates~\cite{Lichtman2023} with our degenerate-factorization
-Lemma~\ref{lem:degenerate}, our $Q_3 = 1$ level in $g_3$ (Lemma~\ref{lem:q3}),
+Lemma~\ref{lem:degenerate}, our box-level $\cD^{\mathrm{well}}_s(D)$
+Lemma~\ref{lem:box_dwell}, our $Q_3 = 1$ level in $g_3$ (Lemma~\ref{lem:q3}),
 and certified Type~II switching $C_{\mathrm{sw}}^{\mathrm{GB}} \le 3.4421$
-(Wu-free, prime-only $q_2$, cuts $\alpha = \frac{11}{125}$,
-$\beta = \frac{7}{50}$, $\gamma = \frac{251}{1000}$), \textbf{Goldbach
-Proposition $(1 + 1.790)$} holds unconditionally: for all sufficiently large
-even integers $N$,
-\begin{equation}\label{eq:gb_1790}
-  4\,G_{1, 1.790}(N) \;\ge\; 0.0148\,\frac{\fS(N)\,N}{\log^2 N}
-  \qquad\text{(certified lower bound } +0.014879 - o(1)\text{)},
+(Wu-free, cuts $\alpha = \frac{11}{125}$, $\beta = \frac{7}{50}$,
+$\gamma = \frac{251}{1000}$), \textbf{Goldbach Proposition $(1 + 1.788)$} holds
+unconditionally: for all sufficiently large even integers $N$,
+\begin{equation}\label{eq:gb_1788}
+  4\,G_{1, 1.788}(N) \;\ge\; 0.0245\,\frac{\fS(N)\,N}{\log^2 N}
+  \qquad\text{(certified lower bound } +0.024529 - o(1)\text{)},
 \end{equation}
-improving Li--Liu's unconditional $(1 + 1.90)$~\cite{LiLiu2026} by $0.110$
-(at $a = 1.90$ the certified margin is $+3.860668$).
+improving Li--Liu's unconditional $(1 + 1.90)$~\cite{LiLiu2026} by $0.112$
+(at $a = 1.790$ the certified margin is $+0.097087$, and at $a = 1.90$ it is
+$+3.942876$).
 \end{theorem}
 
 We retain in full our two other main results from v2.3~\cite{Arzeno2026P8v23}:
@@ -194,27 +207,37 @@ $M_{3422, 19/5000}(F) = 8.0000636733 \pm 1.4\times 10^{-11} > 8$
 (\texttt{certifica\_paper8.py}, independent $30$-digit \texttt{mpmath} check
 $2.13\times 10^{-14}$). By strict monotonicity over Lewulis's admissible
 $3438$-tuple~\cite{Lewulis2026} ($H(3\,438) \le 31\,140$), we obtain
-$H_2 \le H(3\,422) \le 31\,108$ within the reciprocal-product family.
+$H_2 \le H(3\,422) \le 31\,108$ within the reciprocal-product family (for
+comparison, Lewulis~\cite{Lewulis2026} also records the unconditional general
+bound $H_2 \le 20\,370$ using a different sieve weight family).
 \end{theorem}
 
-\begin{theorem}[Modular completion, rational shifted convolutions, and Vaughan identity; Lean~4 verified]\label{thm:lean}
+\begin{theorem}[Algebraic weight-homogeneity of $\widehat{R}$, rational shifted-convolution constants, and Vaughan identity; Lean~4 verified]\label{thm:lean}
 In \texttt{ConvolucaoRacionalVaughan.lean} ($18$ theorems, zero \texttt{sorry},
 standard axioms):
 \begin{enumerate}
-  \item Under $E_2 \mapsto E_2^* = E_2 - \frac{3}{\pi y}$, $R(\tau)$ decomposes
-  into pure-weight almost holomorphic modular forms
+  \item Treating $(E_2^*, E_4, E_6)$ as formal generators of weights $(2, 4, 6)$
+  under $S$-scaling, the polynomial completion
   $\widehat{R} = \widehat{R}_6 + \widehat{R}_4 + \widehat{R}_2 + \frac{11}{48}$
-  with algebraic weights $(6, 4, 2, 0)$ under $S : \tau \mapsto -1/\tau$.
-  \item For $f_{\mathrm{pure}}(n) = 5(\sigma_{-1}(n) - \sigma_{-3}(n)) \ge 0$,
-  every $\pi^{2j}$ factor cancels identically in the shifted-convolution
-  constants $C_R(P_k)$ defined by
+  decomposes into homogeneous components of weights $(6, 4, 2, 0)$ (Theorems
+  12--15 prove these algebraic polynomial identities via \texttt{ring}, rather
+  than analytic modularity on the upper half-plane).
+  \item Taking as inputs the classical Ingham--Halberstam shifted-convolution
+  constants $C_{1,1}(2) = \frac{45}{16}$, $C_{1,3}(2) = \frac{231}{128}$,
+  $C_{3,3}(2) = \frac{301}{256}$ for
+  $f_{\mathrm{pure}}(n) = 5(\sigma_{-1}(n) - \sigma_{-3}(n)) \ge 0$, every
+  $\pi^{2j}$ factor cancels identically in the closed-form primorial-blocked
+  constants $C_R(P_k)$ governing
   \[
     \sum_{\gcd(n(n+2), P_k)=1} f_{\mathrm{pure}}(n) f_{\mathrm{pure}}(n+2)\,W(n/X)
     \;\sim\; C_R(P_k)\left(\int W\right) X,
   \]
-  yielding $C_R(1) = \frac{2425}{256}$, $C_R(2) = \frac{25}{68}$,
+  yielding the formally verified rational evaluations
+  $C_R(1) = \frac{2425}{256}$, $C_R(2) = \frac{25}{68}$,
   $C_R(6) = \frac{5155}{190\,281}$, and
-  $C_R(30) = \frac{23\,034\,124}{4\,308\,025\,267}$ with $349\,C_R(6) < C_R(1)$.
+  $C_R(30) = \frac{23\,034\,124}{4\,308\,025\,267}$ with $349\,C_R(6) < C_R(1)$
+  (the asymptotic itself is classical, while the Lean module verifies the
+  exact closed-form rational formulas and inequalities).
   \item In \texttt{ArithmeticFunction} $\R$, Vaughan's identity
   $g = (G + F*L - (F*G)*\zeta) - (F*\zeta - 1)*G'$ holds identically with
   $(F*\zeta - 1)(m) = 0$ for all $1 \le m \le U$.
@@ -300,7 +323,7 @@ $x^{\alpha\theta} A d_1 d_2^5 \le x^{\alpha\theta} D^2 x^{3u} \le x^{2-4\delta}$
 and $(A/d_2)^{2\theta} A d_1 d_2^5 \le D^{2+2\theta} x^{(3-4\theta)u} \le x^{2-2\delta}$.
 \end{proof}
 
-\subsection{Continuum \texorpdfstring{$Q_3 = 1$}{Q\_3 = 1} levels and explicit-prime embeddings}
+\subsection{Continuum \texorpdfstring{$Q_3 = 1$}{Q\_3 = 1} levels and box-level \texorpdfstring{$\cD^{\mathrm{well}}_s(D)$}{D\^{}well\_s(D)} equidistribution}
 For Type~II convolutions $\alpha * \beta$ supported on $n \sim x^\sigma$,
 $m \sim x^{1-\sigma}$ ($\sigma \in [0.30, 0.495]$), taking $Q_3 = 1/2$
 ($\nu_{q_3} = \one_{q_3 = 1}$) collapses the third modulus factor in
@@ -351,50 +374,172 @@ and Pascadi~\cite[Proposition~4.4]{Pascadi2025} (for~(b)) holds monotonically
 at $(Q_1, Q_2)$.
 \end{proof}
 
-We also record the explicit-prime and strict-$\cD^-(D)$ embedding rules used
-in the twelve-term inequalities of Li--Liu~\cite{LiLiu2026}.
+Next, we record the exact box-level equidistribution lemma for individual
+well-factorable box weights $\lambda^{(s)}_{(D_1, \dots, D_s)}$ on
+$\cD^{\mathrm{well}}_s(D)$. While Pascadi~\cite[Theorem~5.4]{Pascadi2025} and
+Lichtman~\cite[Proposition~6.6]{Lichtman2023} state their conclusions for the
+assembled linear sieve weights $\widetilde{\lambda}^\pm_d$, their proofs (via
+Lichtman~\cite[Lemma~5.3 and Proposition~5.4]{Lichtman2022}) operate one box
+vector $(D_1, \dots, D_s) \in \cD^{\mathrm{well}}_s(D)$ at a time.
 
-\begin{lemma}[Strict $\cD^-(D)$ support preservation and prime-only $q_2$ embeddings]\label{lem:support}
+\begin{lemma}[Box-level equidistribution on $\cD^{\mathrm{well}}_s(D)$]\label{lem:box_dwell}
+Let $\eps > 0$ be sufficiently small, set $\delta := \eps/50$,
+$\eps_0 := \delta/100$, $\tau := \eps_0^9$, and let $A > 0$. Let
+$(D_1, \dots, D_s) \in \cD^{\mathrm{well}}_s(D)$ with $1 \le s \le \eps_0^{-2}$,
+$D = x^{\bvartheta_0}$, $D_1 \ge \dots \ge D_s \ge D^{\eps_0^2}$, and
+$D_i = x^{t_i}$. Following~\cite[eq.~(5.15)]{Lichtman2022}, let
+$\lambda^{(s)}_{(D_1, \dots, D_s)} := \lambda_{(D_1, \dots, D_s)} * \lambda^{(s)}$,
+supported on $d = b p_1 \cdots p_s$ with $D_i < p_i \le D_i^{1+\tau}$,
+$b \mid P(D^{\eps_0^2})$, $b \le D^{\eps_0}$, and $\lambda^{(s)}(b) = \mu(b)\one_{b \in \cD^{(s)}(D^{\eps_0})}$.
+\begin{enumerate}
+  \item[(a)] \textup{(Fixed shift $a_0 \in \Z \setminus \{0\}$).} If either
+  $\bvartheta_0 \le \bvartheta_{\mathrm{tw}}(t_1) - \eps$, or $t_1 \le 1/4$,
+  $s \ge 3$, and $\bvartheta_0 \le \bvartheta_{\mathrm{tw}}(t_1, t_2, t_3) - \eps$,
+  then
+  \begin{equation}\label{eq:box_tw}
+    \sum_{\substack{d \le D^{1+\tau+\eps_0} \\ (d, a_0) = 1}}
+      \lambda^{(s)}_{(D_1, \dots, D_s)}(d)
+      \left(\pi(x; d, a_0) - \frac{\pi(x)}{\varphi(d)}\right)
+    \;\ll_{a_0, A, \eps}\; \frac{x}{(\log x)^A}.
+  \end{equation}
+  \item[(b)] \textup{(Goldbach uniformity, $\sup_{0 < |a_0| < x}$).} If either
+  $\bvartheta_0 \le \bvartheta_{\mathrm{GB}}(t_1) - \eps$, or
+  $t_1 \le \mu_1 = 25/128$, $s \ge 3$, and
+  $\bvartheta_0 \le \bvartheta_{\mathrm{GB}}(t_1, t_2, t_3) - \eps$, then the
+  same bound holds uniformly in $\sup_{0 < |a_0| < x}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $P^+(b) \le D^{\eps_0^2} \le D_s < P^-(p_1 \cdots p_s)$, the
+decomposition $d = b p_1 \cdots p_s$ is unique and
+$|\lambda^{(s)}_{(D_1, \dots, D_s)}(d)| \le 1$. By partial summation and
+Heath-Brown's identity~\cite[Lemma~3.3]{Lichtman2023} with $k = 3$ restricted
+to $\lpf(n) \ge z_0 := x^{1/(\log\log x)^3}$, it suffices to bound
+$O(\log^6 x)$ dyadic sums over $m_1 m_2 m_3 n_1 n_2 n_3 \asymp x$ with
+$M_i \le x^{1/3}$ and $\lpf(m_i), \lpf(n_i) \ge z_0$. Split at the interval
+$[x^{2\delta}, x^{1/3 + \delta/2}]$:
+\begin{itemize}
+  \item \emph{Type~I (one large smooth factor):} If no variable lies in
+  $[x^{2\delta}, x^{1/3+\delta/2}]$ and exactly one $N_i > x^{1/3+\delta/2}$,
+  then $N_i \gg x^{1 - 10\delta} > x^\delta D^{1+\tau+\eps_0}$ (since
+  $\bvartheta_0 < 5/8$), and summing over $n_i$ via the fundamental lemma of
+  the sieve~\cite[Lemma~3.4]{Lichtman2023} yields $O_A(x/(\log x)^{A+6})$
+  for any $1$-bounded modulus weight, uniformly in $a_0$.
+  \item \emph{Type~I (two large smooth factors):} If no variable lies in
+  $[x^{2\delta}, x^{1/3+\delta/2}]$ and two $N_1, N_2 > x^{1/3+\delta/2}$, then
+  $M := M_1 M_2 M_3 N_3 \le x^{8\delta}$ and
+  $D^{1+\tau+\eps_0} \le x^{5/8} \le (x/M)^{2/3 - 3\delta}$; hence
+  Selberg--Hooley's divisor estimate~\cite[Proposition~3.2]{Lichtman2023}
+  (which places absolute values inside the sum over $d$ and holds uniformly in
+  $\sup_{a_0 \neq 0}$) again yields $O_A(x/(\log x)^{A+6})$ for any $1$-bounded
+  modulus weight.
+  \item \emph{Type~II (critical range):} Otherwise some variable lies in
+  $[x^{2\delta}, x^{1/3+\delta/2}]$; let it be $\alpha_n$ ($n \sim N$,
+  Siegel--Walfisz, $\lpf(n) \ge z_0$) and group all other variables into
+  $\beta_m$. Since $(D_1, \dots, D_s) \in \cD^{\mathrm{well}}_s(D)$, any
+  representative $d_0 = p_1 \cdots p_s$ ($D_i < p_i \le D_i^{1+\tau}$) belongs
+  to $\cD^{\mathrm{well}}(D^{1+\tau})$ with $D^{1+\tau} \le x^{\bvartheta - 2\delta}$
+  for $\tau = \eps_0^9$ sufficiently small. By
+  Pascadi~\cite[Proposition~5.5]{Pascadi2025} for~(a) (with $N \in [x^{2\delta}, x^{1/3+\delta}]$),
+  or Lichtman~\cite[Proposition~6.1]{Lichtman2023} supplemented by
+  Lemma~\ref{lem:degenerate} for~(b) (with $A = N x^{-\delta} \in [x^\delta, x^{1/3-\delta/2}]$),
+  there exists a partition $\{1, \dots, s\} = I_1 \sqcup I_2 \sqcup I_3$ such
+  that $Q_j := \prod_{i \in I_j} D_i$ satisfies~\cite[eq.~(5.3)]{Pascadi2025}
+  (resp.~\cite[eq.~(6.3)]{Lichtman2023}). As in~\cite[Lemma~5.3]{Lichtman2022},
+  this yields the exact triple convolution
+  $\lambda^{(s)}_{(D_1, \dots, D_s)} = \gamma_1 * \gamma_2 * \gamma_3$, where
+  $\gamma_1 = \lambda_{(D_i)_{i\in I_1}}$, $\gamma_2 = \lambda_{(D_i)_{i\in I_2}}$,
+  and $\gamma_3 = \lambda_{(D_i)_{i\in I_3}} * \lambda^{(s)}$ are $1$-bounded
+  and supported on $[1, Q_j^{1+\tau}]$ ($j=1,2$) and
+  $[1, Q_3^{1+\tau} D^{\eps_0}]$. All inequalities in
+  Pascadi~\cite[eq.~(4.15)]{Pascadi2025} and
+  Lichtman~\cite[eq.~(6.3)]{Lichtman2023} are strictly increasing in
+  $(Q_1, Q_2, Q_3)$ (in particular, the fourth inequality of~\cite[(6.3)]{Lichtman2023}
+  has exponent $5 - 2\theta = 73/16 > 0$ on $Q_2 = b$), and the factors
+  $Q_j^\tau D^{\eps_0} \le x^{\delta/50}$ are absorbed into the $x^{-\delta}$
+  slack. Splitting into $O(\log^3 x)$ dyadic ranges and applying
+  Pascadi~\cite[Proposition~4.4]{Pascadi2025} for~(a) or
+  Lichtman~\cite[Proposition~5.2]{Lichtman2023} for~(b) finishes the proof.
+\end{itemize}
+\end{proof}
+
+We now record how Lemma~\ref{lem:box_dwell} and Lemma~\ref{lem:q3} supply the
+distribution levels for every term of the twelve-term inequalities of
+Li--Liu~\cite{LiLiu2026}. Note that Li and Liu's remark~\cite[Section~1]{LiLiu2026}
+concerning the sign restriction of Pascadi's upper-bound sieve applies solely
+to~\cite[Theorem~1.3(ii)]{Pascadi2025} ($\widetilde{\lambda}^+$ at level $3/5$),
+whereas~\cite[Theorem~5.4]{Pascadi2025} and Lemma~\ref{lem:box_dwell} hold for
+both signs $\pm$.
+
+\begin{lemma}[$\cD^{\mathrm{well}}_s(D)$ box embeddings for the twelve-term inequalities]\label{lem:support}
 Let $\cA = \{|a_0 - p| : p \le x\}$ ($a_0 = -2$ for twins, $a_0 = N$ for
 Goldbach), with $0 < \alpha < \beta < \gamma < 1/3$ and $\mu \in \{1/4, 25/128\}$.
 \begin{enumerate}
   \item[(i)] \textup{($T_1, T_2$ and $g_1, g_2$).} For $S(\cA, x^\alpha)$ (or
-  $x^\beta$) with $d \in \cD^-(D)$ and $\gpf(d) \le x^\beta$ ($\beta \le 0.145$),
-  all $d$ with $\omega(d) \le 2$ satisfy $d \le x^{2\beta} < x^{1/2}$ (covered
-  by Bombieri--Vinogradov), while $\omega(d) \ge 3$ is covered by
+  $x^\beta$) with Iwaniec's discretized lower-bound weights $\widetilde{\lambda}^-_D$
+  supported on $\cD^-(D)$ and $\gpf(d) \le x^\beta$ ($\beta \le 0.145$),
+  all box vectors with $s \le 2$ satisfy $d \le x^{2\beta + 2\eps} < x^{1/2}$
+  (Bombieri--Vinogradov), while $s \ge 3$ is covered by
   Pascadi~\cite[Theorem~5.4(b)]{Pascadi2025} (twins) or
   Lichtman~\cite[Proposition~6.6(b)]{Lichtman2023} (Goldbach) at level
   $\bvartheta_0(\alpha) := \inf_{0 \le t_3 \le t_2 \le t_1 \le \alpha} \bvartheta(t_1, t_2, t_3)$
   (respectively $\bvartheta_0(\beta)$).
-  \item[(ii)] \textup{($T_4, T_5$ and $g_4, g_5$).} For $S(\cA_{p_1}, x^\alpha)$
-  with $p_1 \sim x^u$ ($u \in [\alpha, 1/3]$) and $c \in \cD^+(D/p_1)$
-  ($\gpf(c) < x^\alpha < p_1$), the modulus $d = p_1 c$ lies in
-  $\cD^-(D) \subset \cD^{\mathrm{well}}(D)$ whenever $2u \le \bvartheta$. Thus:
-  (1)~for $u \le \mu$, $\omega(d) \le 2$ satisfies $d \le x^{\mu + \alpha} < x^{1/2}$
-  (BV), and $\omega(d) \ge 3$ admits level
-  $\inf_{0 \le t_3 \le t_2 \le \alpha} \bvartheta(u, t_2, t_3)$;
-  (2)~for all $u \le 1/3$ with $2u \le \bvartheta(u)$, part~(a) of Pascadi~Thm.~5.4
-  or Lichtman~Prop.~6.6 gives level $\bvartheta(u)$;
-  (3)~setting $q_2 = p_1$ in Pascadi~Prop.~4.4 (twins) or Lichtman~Prop.~5.2
-  (Goldbach) gives the double well-factorable level
-  $\bvartheta_{\mathrm{exp}}(u)$ of~\cite[Lemma~2.1]{Arzeno2026P8v23}
-  ($\theta = 0$ for twins, $\theta = 7/32$ with $a_0^\theta = N^\theta$ for Goldbach).
-  \item[(iii)] \textup{($T_6, T_7$ and $g_6, g_7$, prime-only $q_2$).} For
-  $S(\cA_{p_1 p_2}, x^\alpha)$ with $p_1 \sim x^u \le p_2 \sim x^v$ and
-  $c \in \cD^-(D/(p_1 p_2))$ ($\gpf(c) < x^\alpha \le p_1 \le p_2$), the modulus
-  $d = p_2 p_1 c$ lies in $\cD^-(D)$ whenever $v + 3u \le \bvartheta$, admitting
-  both $\bvartheta(v)$ and (for $v \le \mu$, as $\omega(d) = 2 \implies d \le x^{2\mu} \le x^{1/2}$)
-  $\inf_{0 \le t_3 \le \alpha} \bvartheta(v, u, t_3)$. Independently, setting
-  prime $q_2 = p_2$ gives level $\bvartheta_{\mathrm{exp}}(v)$ whenever
-  $2u + v \le \bvartheta_{\mathrm{exp}}(v)$, and $q_2 = p_1$ gives
-  $\bvartheta_{\mathrm{exp}}(u)$ whenever $u + 2v \le \bvartheta_{\mathrm{exp}}(u)$.
+  \item[(ii)] \textup{($T_4, T_5$ and $g_4, g_5$).} Partition $p_1 \in [x^\alpha, x^{1/3}]$
+  into $O_\eps(1)$ geometric boxes $D_1 < p_1 \le D_1^{1+\tau}$ ($D_1 = x^u$)
+  and apply Iwaniec's upper-bound weights $\widetilde{\lambda}^+_{D'}(c)$ at
+  level $D' = D / D_1^{1+\tau}$ to each $\cA_{p_1}$. Multiplying
+  $\one_{D_1 < p_1 \le D_1^{1+\tau}}$ by each box term
+  $\lambda^{(r')}_{(D'_1, \dots, D'_{r'})}(c)$ of $\widetilde{\lambda}^+_{D'}$
+  (where $(D'_1, \dots, D'_{r'}) \in \cD^+_{r'}((D')^{1/(1+\tau)}) \subset \cD^{\mathrm{well}}_{r'}(D/D_1)$
+  and $D'_1 < x^\alpha \le D_1$) yields an individual box weight
+  $\lambda^{(r'+1)}_{(D_1, D'_1, \dots, D'_{r'})}(p_1 c)$ in
+  $\cD^{\mathrm{well}}_{r'+1}(D)$ whenever $2u \le \bvartheta$. Thus
+  Lemma~\ref{lem:box_dwell} gives:
+  (1)~level $\bvartheta(u)$ whenever $2u \le \bvartheta(u)$ (any $u \le 1/3$);
+  (2)~for $u \le \mu$, all $r' \le 1$ satisfy $d \le x^{\mu + \alpha + 2\eps} < x^{1/2}$
+  (BV), while $r' \ge 2$ ($s \ge 3$) gives level
+  $\inf_{0 \le t_3 \le t_2 \le \alpha} \bvartheta(u, t_2, t_3)$ whenever
+  $2u \le \bvartheta$. For fixed-shift $T_4, T_5$, we also retain Li--Liu's
+  Fouvry--Grupp baseline~\cite[Lemma~3.6]{LiLiu2026} (giving
+  $\max(4/7 - u, 11/20 - u)$ on $u \le 2/7$ and $\max(2 - 6u, 11/20 - u)$ on
+  $2/7 \le u \le 1/3$).
+  \item[(iii)] \textup{($T_6, T_7$ and $g_6, g_7$).} Partition
+  $(p_1, p_2) \in [x^\alpha, x^\beta] \times [x^\alpha, x^\gamma]$ ($p_1 < p_2$)
+  into $O_\eps(1)$ boxes $D_2 < p_1 \le D_2^{1+\tau}$,
+  $D_1 < p_2 \le D_1^{1+\tau}$ ($D_2 = x^u \le D_1 = x^v$), and apply Iwaniec's
+  lower-bound weights $\widetilde{\lambda}^-_{D'}(c)$ at level
+  $D' = D/(D_1 D_2)^{1+\tau}$ to $\cA_{p_1 p_2}$ (the diagonal $D_1 = D_2$
+  contributes $O(\tau)$). Since $r'$ and $r'+2$ have the same parity and
+  $(D'_1, \dots, D'_{r'}) \in \cD^-_{r'}((D')^{1/(1+\tau)}) \subset \cD^{\mathrm{well}}_{r'}(D/(D_1 D_2))$
+  with $D'_1 < x^\alpha \le D_2 \le D_1$, each summand produces the exact box
+  weight
+  $\one_{D_1 < p_2 \le D_1^{1+\tau}}\one_{D_2 < p_1 \le D_2^{1+\tau}}\lambda^{(r')}_{(D'_1,\dots,D'_{r'})}(c)
+  = \lambda^{(r'+2)}_{(D_1, D_2, D'_1, \dots, D'_{r'})}(p_2 p_1 c)$,
+  whose vector $(D_1, D_2, D'_1, \dots, D'_{r'})$ lies in
+  $\cD^{\mathrm{well}}_{r'+2}(D)$ whenever \textbf{both} $2v \le \bvartheta$
+  and $v + 2u \le \bvartheta$ (for $m \ge 3$,
+  $D_1 D_2 D'_1 \cdots D'_{m-3}(D'_{m-2})^2 \le D_1 D_2 \cdot D/(D_1 D_2) = D$
+  automatically). Hence Lemma~\ref{lem:box_dwell} gives:
+  (1)~for all $v \in [\alpha, \gamma]$, level $\bvartheta(v)$ whenever
+  $2v \le \bvartheta(v)$ and $v + 2u \le \bvartheta(v)$;
+  (2)~for $v \le \mu$, all $r' = 0$ satisfy
+  $d \le x^{\beta + \mu + 2\eps} < x^{0.40}$ (BV), while $r' \ge 1$ ($s \ge 3$)
+  gives level $\inf_{0 \le t_3 \le \alpha} \bvartheta(v, u, t_3)$ whenever
+  $2v \le \bvartheta$ and $v + 2u \le \bvartheta$. For fixed-shift $T_6, T_7$,
+  requiring $2\beta + \gamma < 4/7$ also retains the BFI~\cite{BFI1986}
+  level-$4/7$ baseline of Li--Liu~\cite[Lemma~2.4]{LiLiu2026}.
   \item[(iv)] \textup{(Switched terms $T_3, T_8$--$T_{12}$ and $g_3, g_8$--$g_{12}$).}
-  In $T_3$ and $g_3$ ($u \in [\tau, 1/2]$, $\tau > 0.403$), Lemma~\ref{lem:q3}
-  gives level $1 - u$ on $[\tau, 0.495]$ and Bombieri--Vinogradov gives $1/2$ on
-  $[0.495, 0.50]$. For fixed-shift $T_8$--$T_{12}$, every factor $w \le 1/3$
-  admits level $3/5$ on $\cD^+(x^{3/5-\eps})$ by Pascadi~\cite[Proposition~5.2]{Pascadi2025},
-  and every factor $w \in [1/3, 0.495]$ admits Lemma~\ref{lem:q3}(b). For
-  Goldbach $g_8$--$g_{12}$, every factor $w \le 1/3 - \delta$ admits certified
+  In fixed-shift $T_3$ ($u \in [\tau, 1/2]$, $\tau > 0.403$), level $1 - u$ on
+  $[\tau, 0.495]$ was already used by Li--Liu~\cite{LiLiu2026} (and follows
+  equivalently from Lemma~\ref{lem:q3}(b)); in Goldbach $g_3$,
+  Lemma~\ref{lem:q3}(a) provides the new Goldbach-uniform level $1 - u$ on
+  $[\tau, 0.495]$ (with BV $1/2$ on $[0.495, 0.50]$ in both cases). For
+  fixed-shift $T_8$--$T_{12}$, every factor $w \le 1/3$ admits level $3/5$ on
+  $\cD^+(x^{3/5-\eps})$ by Pascadi~\cite[Propositions~4.4 and~5.2]{Pascadi2025}
+  (as the switched sequences satisfy Siegel--Walfisz), and every factor
+  $w \in [1/3, 0.495]$ admits Lemma~\ref{lem:q3}(b). For Goldbach
+  $g_8$--$g_{12}$, every factor $w \le 1/3 - \delta$ admits certified
   switching constant $C_{\mathrm{sw}}^{\mathrm{GB}} \le 3.4421$
   ($K_{\mathrm{hi}} = 2 C_{\mathrm{sw}}^{\mathrm{GB}} = 6.8842$) via
   Lichtman~\cite[Propositions~5.2 and~6.1]{Lichtman2023} and
@@ -416,9 +561,12 @@ inequalities give
     - 2 g_8 - g_9 - g_{10} - g_{11} - g_{12} + o(1)\bigr)\,\frac{\fS(N)\,N}{\log^2 N},\label{eq:gb-12}
 \end{align}
 for cuts obeying $\frac{1}{18} < \alpha < \beta < \frac{1-3\beta}{3} < \gamma < \frac{1}{3}$,
-$\beta + \gamma > \frac{1}{3}$ (and $\gamma > \frac{1}{4}$ in~\eqref{eq:gb-12}).
+$\beta + \gamma > \frac{1}{3}$, together with $2\beta + \gamma < \frac{4}{7}$
+for the level-$4/7$ baseline of $t_6, t_7$ in~\eqref{eq:tw-12} (satisfied by
+$2(0.143) + 0.275 = 0.561 < 4/7$) and $\gamma > \frac{1}{4}$
+in~\eqref{eq:gb-12}.
 
-The standalone script \path{certificado_p8_v3.py} runs in $33.3\,$s, producing
+The standalone script \path{certificado_p8_v3.py} runs in $31.7\,$s, producing
 the UTF-8 output logs \path{certificado_p8_v3_output.txt} and
 \path{certificado_p8_v3.json}, and certifies every term of~\eqref{eq:tw-12}
 and~\eqref{eq:gb-12} from its required side using:
@@ -449,23 +597,24 @@ Tables~\ref{tab:twins} and~\ref{tab:goldbach} record the certified ledgers.
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \caption{Directed-rounding certification ledger for Theorem~\ref{thm:twins}
-(fixed shift, cuts $(\alpha, \beta, \gamma) = (0.089, 0.143, 0.275)$, prime-only $q_2$).
+(fixed shift, cuts $(\alpha, \beta, \gamma) = (0.089, 0.143, 0.275)$,
+box-level $\cD^{\mathrm{well}}_s(D)$ via Lemma~\ref{lem:box_dwell}).
 Certified fixed terms (pure Pascadi, no Wu): $\bvartheta_0(\alpha) \ge 0.599500$,
 $\bvartheta_0(\beta) \ge 0.571000$, $t_1 \ge 6.308457$, $t_2 \ge 3.839853$,
-$t_4 \le 8.699243$, $t_5 \le 7.157796$, $t_6 \ge 0.699847$, $t_7 \ge 1.658038$,
+$t_4 \le 8.699243$, $t_5 \le 7.157796$, $t_6 \ge 0.699847$, $t_7 \ge 1.668127$,
 $t_8 \le 0.231413$, $t_9 \le 1.843242$, $t_{10} \le 1.728366$,
 $s_{11} \le 0.036902$, $s_{12} \le 0.194146$. With Wu at $4/7$ only:
-$t_2 \ge 3.844618$, $t_4 \le 8.699149$, $t_7 \ge 1.658426$.}\label{tab:twins}
+$t_2 \ge 3.844618$, $t_4 \le 8.699149$.}\label{tab:twins}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
 $a$ & $\tau = 1 - 1/a$ & Band gap $3 - \tau$ & $t_3 \le$ & Pure Pascadi (no Wu) & Pascadi + Wu ($4/7$) \\
 \midrule
-$1.750$ & $0.42857$ & $2.57143$ & $1.075762$ & $\ge +0.697541$ & $\ge +0.702788$ \\
-$1.726$ & $0.42063$ & $2.57937$ & $1.188808$ & $\ge +0.245355$ & $\ge +0.250602$ \\
-$1.716$ & $0.41725$ & $2.58275$ & $1.236548$ & $\ge +0.054397$ & $\ge +0.059644$ \\
-$\mathbf{1.714}$ & $\mathbf{0.41657}$ & $\mathbf{2.58343}$ & $1.246142$ & $\mathbf{\ge +0.016019}$ \textbf{(PASS)} & $\ge +0.021266$ (PASS) \\
-$\mathbf{1.713}$ & $\mathbf{0.41623}$ & $\mathbf{2.58377}$ & $1.250945$ & $\ge -0.003193$ (fail) & $\mathbf{\ge +0.002054}$ \textbf{(PASS)} \\
-$1.712$ & $0.41589$ & $2.58411$ & $1.255752$ & $\ge -0.022421$ (fail) & $\ge -0.017174$ (fail) \\
+$1.750$ & $0.42857$ & $2.57143$ & $1.075762$ & $\ge +0.707630$ & $\ge +0.712488$ \\
+$1.726$ & $0.42063$ & $2.57937$ & $1.188808$ & $\ge +0.255444$ & $\ge +0.260303$ \\
+$1.716$ & $0.41725$ & $2.58275$ & $1.236548$ & $\ge +0.064485$ & $\ge +0.069344$ \\
+$1.714$ & $0.41657$ & $2.58343$ & $1.246142$ & $\ge +0.026108$ (PASS) & $\ge +0.030966$ (PASS) \\
+$\mathbf{1.713}$ & $\mathbf{0.41623}$ & $\mathbf{2.58377}$ & $1.250945$ & $\mathbf{\ge +0.006895}$ \textbf{(PASS)} & $\mathbf{\ge +0.011754}$ \textbf{(PASS)} \\
+$1.712$ & $0.41589$ & $2.58411$ & $1.255752$ & $\ge -0.012333$ (fail) & $\ge -0.007474$ (fail) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -475,37 +624,38 @@ $1.712$ & $0.41589$ & $2.58411$ & $1.255752$ & $\ge -0.022421$ (fail) & $\ge -0.
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \caption{Directed-rounding certification ledger for Theorem~\ref{thm:goldbach}
-(Goldbach, cuts $(\alpha, \beta, \gamma) = (0.088, 0.140, 0.251)$, prime-only
-$q_2$, zero Wu). Certified switching constant $C_{\mathrm{sw}}^{\mathrm{GB}} \le 3.440986 < 3.4421$
+(Goldbach, cuts $(\alpha, \beta, \gamma) = (0.088, 0.140, 0.251)$, box-level
+$\cD^{\mathrm{well}}_s(D)$ via Lemma~\ref{lem:box_dwell}, zero Wu). Certified
+switching constant $C_{\mathrm{sw}}^{\mathrm{GB}} \le 3.440986 < 3.4421$
 ($K_{\mathrm{hi}} = 6.8842$). Certified fixed terms: $\bvartheta_0(\alpha) \ge 0.570431$,
 $\bvartheta_0(\beta) \ge 0.554625$, $g_1 \ge 12.760115$, $g_2 \ge 7.830381$,
 $g_4 \le 19.031085$, $g_5 \le 13.559630$, $g_6 \ge 1.342400$,
-$g_7 \ge 2.509421$, $g_8 \le 0.985494$, $g_9 \le 3.889709$,
+$g_7 \ge 2.591629$, $g_8 \le 0.985494$, $g_9 \le 3.889709$,
 $g_{10} \le 3.949119$, $g_{11} \le 0.071107$, $g_{12} \le 0.341296$.}\label{tab:goldbach}
 \begin{tabular}{@{}ccccc@{}}
 \toprule
 $a$ & $\tau = 1 - 1/a$ & $g_3 \le$ & Certified margin & Status / comparison \\
 \midrule
-$1.900$ & $0.47368$ & $0.822237$ & $\ge +3.860668$ & vs.\ Li--Liu~\cite{LiLiu2026} ($+0.008$) \\
-$1.850$ & $0.45946$ & $1.250870$ & $\ge +2.146133$ & certified \\
-$1.813$ & $0.44843$ & $1.576891$ & $\ge +0.842049$ & certified \\
-$1.795$ & $0.44290$ & $1.738447$ & $\ge +0.195825$ & certified \\
-$\mathbf{1.790}$ & $\mathbf{0.44134}$ & $1.783684$ & $\mathbf{\ge +0.014879}$ & \textbf{Theorem~\ref{thm:goldbach} (PASS)} \\
-$1.788$ & $0.44072$ & $1.801824$ & $\ge -0.057679$ & fail \\
+$1.900$ & $0.47368$ & $0.822237$ & $\ge +3.942876$ & vs.\ Li--Liu~\cite{LiLiu2026} ($+0.008$) \\
+$1.850$ & $0.45946$ & $1.250870$ & $\ge +2.228341$ & certified \\
+$1.813$ & $0.44843$ & $1.576891$ & $\ge +0.924257$ & certified \\
+$1.795$ & $0.44290$ & $1.738447$ & $\ge +0.278033$ & certified \\
+$1.790$ & $0.44134$ & $1.783684$ & $\ge +0.097087$ & certified \\
+$\mathbf{1.788}$ & $\mathbf{0.44072}$ & $1.801824$ & $\mathbf{\ge +0.024529}$ & \textbf{Theorem~\ref{thm:goldbach} (PASS)} \\
+$1.787$ & $0.44040$ & $1.810903$ & $\ge -0.011789$ & fail \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{proof}[Proof of Theorems~\ref{thm:twins} and~\ref{thm:goldbach}]
-Combining Lemma~\ref{lem:degenerate}, Lemma~\ref{lem:q3}, and
-Lemma~\ref{lem:support} with~\eqref{eq:tw-12}--\eqref{eq:gb-12} and the
+Combining Lemmas~\ref{lem:degenerate}, \ref{lem:q3}, \ref{lem:box_dwell},
+and~\ref{lem:support} with~\eqref{eq:tw-12}--\eqref{eq:gb-12} and the
 directed-rounding margins in Tables~\ref{tab:twins} and~\ref{tab:goldbach}
-establishes Proposition~$(1 - 1.714)$ (Wu-free, margin $+0.016019$),
-Proposition~$(1 - 1.713)$ (with Wu at $4/7$, margin $+0.002054$), and Goldbach
-Proposition~$(1 + 1.790)$ (Wu-free, margin $+0.014879$), absorbing
-$\eps, \eta \to 0^+$ by continuity of $F, f$. For~\eqref{eq:band_gap},
-combining $\tau = 1 - 1/1.713 = 0.41623$ with the Lean-verified inequality
-$3 p\,r(pq) > 10(pq)^3$ of~\cite{Arzeno2026P6} yields
+establishes Proposition~$(1 - 1.713)$ completely without Wu (margin $+0.006895$;
+$+0.011754$ with Wu at $4/7$) and Goldbach Proposition~$(1 + 1.788)$ (Wu-free,
+margin $+0.024529$), absorbing $\eps, \tau \to 0^+$ by continuity of $F, f$.
+For~\eqref{eq:band_gap}, combining $\tau = 1 - 1/1.713 = 0.41623$ with the
+Lean-verified inequality $3 p\,r(pq) > 10(pq)^3$ of~\cite{Arzeno2026P6} yields
 $r(p+2) = 0$ or $r(p+2) > \frac{10}{3}(p+2)^{3 - \tau} = \frac{10}{3}(p+2)^{2.58377}$.
 \end{proof}
 
@@ -551,7 +701,9 @@ $C_{3,3}(2) = \frac{301}{256}$ yield exact rational cancellation of all powers
 of $\pi$, giving $C_R(1) = \frac{2425}{256}$, $C_R(2) = \frac{25}{68}$,
 $C_R(6) = \frac{5155}{190\,281}$, and
 $C_R(30) = \frac{23\,034\,124}{4\,308\,025\,267}$ upon blocking
-$\gcd(n(n+2), P_k) = 1$. All $18$ identities (including Vaughan's identity in
+$\gcd(n(n+2), P_k) = 1$. All $18$ algebraic identities (polynomial weight-homogeneity of $\widehat{R}$
+in formal generators $(E_2^*, E_4, E_6)$, closed-form rational evaluations of
+$C_R(P_k)$ from the Ingham--Halberstam constants, Vaughan's identity in
 \texttt{ArithmeticFunction} $\R$, the three-channel Vaughan--Dirac trace, and
 the chiral split of Selberg--Dirac~\cite{Arzeno2026P7}) are formally verified
 with zero \texttt{sorry} in \texttt{ConvolucaoRacionalVaughan.lean}.
@@ -587,10 +739,14 @@ L.~Arzeno, \emph{Improved Unconditional Exponents for the Goldbach and
 Shifted-Prime Jacobsthal Functions} (version~2.0.0), Zenodo preprint (2026),
 \href{https://doi.org/10.5281/zenodo.25445383}{\nolinkurl{doi:10.5281/zenodo.25445383}}.
 
+\bibitem{BFI1986}
+E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec, \emph{Primes in arithmetic
+progressions to large moduli}, Acta Math.\ \textbf{156} (1986), 203--251.
+
 \bibitem{Chen1973}
-J.~R.~Chen, \emph{On the representation of a large even integer as the sum of a
-prime and the product of at most two primes}, Sci.\ Sinica \textbf{16} (1973),
-157--176.
+J.~R.~Chen, \emph{On the representation of a larger even integer as the sum of
+a prime and the product of at most two primes}, Sci.\ Sinica \textbf{16}
+(1973), 157--176.
 
 \bibitem{CIO2024}
 W.~Craig, J.-W.~van Ittersum, and K.~Ono, \emph{Integer partitions detect the
@@ -624,6 +780,11 @@ D.~Lewulis, \emph{Clusters of primes revisited}, preprint (2026),
 \bibitem{LiLiu2026}
 J.~Li and J.~Liu, \emph{Theorem $(1 + 1.9)$ on the Goldbach conjecture},
 preprint (2026), \texttt{arXiv:2606.05224}.
+
+\bibitem{Lichtman2022}
+J.~D.~Lichtman, \emph{A modification of the linear sieve, and the count of twin
+primes}, Algebra Number Theory \textbf{16} (2022), 1403--1442
+(\texttt{arXiv:2109.02851}).
 
 \bibitem{Lichtman2023}
 J.~D.~Lichtman (with an appendix by S.~Drappeau), \emph{Primes in arithmetic

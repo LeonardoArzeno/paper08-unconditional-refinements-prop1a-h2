@@ -1,7 +1,7 @@
-Built certified F, f (h=2^-16, s<=32.0) and omega (h=2^-14, t<=12.0) in 12.3s
+Built certified F, f (h=2^-16, s<=32.0) and omega (h=2^-14, t<=12.0) in 11.7s
   Check s=10: F in [0.999999, 1.000001], f in [0.999999, 1.000001]
 
-=== THEOREM 1.1: FIXED-SHIFT PROPOSITION (1 - a) [cuts (0.089, 0.143, 0.275), PRIME-ONLY q_2] ===
+=== THEOREM 1.1: FIXED-SHIFT PROPOSITION (1 - a) [cuts (0.089, 0.143, 0.275), PURE D^well BOX-LEVEL] ===
 
   [pure_pascadi_no_wu] th0(al) >= 0.599500, th0(be) >= 0.571000
     t1   >= 6.308457
@@ -9,21 +9,18 @@ Built certified F, f (h=2^-16, s<=32.0) and omega (h=2^-14, t<=12.0) in 12.3s
     t4   <= 8.699243
     t5   <= 7.157796
     t6   >= 0.699847
-    t7   >= 1.658038
+    t7   >= 1.668127
     t8   <= 0.231413
     t9   <= 1.843242
     t10  <= 1.728366
     s11  <= 0.036902
     s12  <= 0.194146
-    a = 1.750 (tau=0.42857, band-gap=2.57143) | t3 <= 1.075762 | margin >= +0.697541 [CERTIFIED PASS]
-    a = 1.726 (tau=0.42063, band-gap=2.57937) | t3 <= 1.188808 | margin >= +0.245355 [CERTIFIED PASS]
-    a = 1.716 (tau=0.41725, band-gap=2.58275) | t3 <= 1.236548 | margin >= +0.054397 [CERTIFIED PASS]
-    a = 1.714 (tau=0.41657, band-gap=2.58343) | t3 <= 1.246142 | margin >= +0.016019 [CERTIFIED PASS]
-    a = 1.713 (tau=0.41623, band-gap=2.58377) | t3 <= 1.250945 | margin >= -0.003193 [fail]
-    a = 1.712 (tau=0.41589, band-gap=2.58411) | t3 <= 1.255752 | margin >= -0.022421 [fail]
-    a = 1.711 (tau=0.41555, band-gap=2.58445) | t3 <= 1.260563 | margin >= -0.041665 [fail]
-    a = 1.710 (tau=0.41520, band-gap=2.58480) | t3 <= 1.265378 | margin >= -0.060925 [fail]
-    a = 1.709 (tau=0.41486, band-gap=2.58514) | t3 <= 1.270197 | margin >= -0.080201 [fail]
+    a = 1.750 (tau=0.42857, band-gap=2.57143) | t3 <= 1.075762 | margin >= +0.707630 [CERTIFIED PASS]
+    a = 1.726 (tau=0.42063, band-gap=2.57937) | t3 <= 1.188808 | margin >= +0.255444 [CERTIFIED PASS]
+    a = 1.716 (tau=0.41725, band-gap=2.58275) | t3 <= 1.236548 | margin >= +0.064485 [CERTIFIED PASS]
+    a = 1.714 (tau=0.41657, band-gap=2.58343) | t3 <= 1.246142 | margin >= +0.026108 [CERTIFIED PASS]
+    a = 1.713 (tau=0.41623, band-gap=2.58377) | t3 <= 1.250945 | margin >= +0.006895 [CERTIFIED PASS]
+    a = 1.712 (tau=0.41589, band-gap=2.58411) | t3 <= 1.255752 | margin >= -0.012333 [fail]
 
   [pascadi_plus_wu47] th0(al) >= 0.599500, th0(be) >= 0.571000
     t1   >= 6.308457
@@ -31,23 +28,20 @@ Built certified F, f (h=2^-16, s<=32.0) and omega (h=2^-14, t<=12.0) in 12.3s
     t4   <= 8.699149
     t5   <= 7.157796
     t6   >= 0.699847
-    t7   >= 1.658426
+    t7   >= 1.668127
     t8   <= 0.231413
     t9   <= 1.843242
     t10  <= 1.728366
     s11  <= 0.036902
     s12  <= 0.194146
-    a = 1.750 (tau=0.42857, band-gap=2.57143) | t3 <= 1.075762 | margin >= +0.702788 [CERTIFIED PASS]
-    a = 1.726 (tau=0.42063, band-gap=2.57937) | t3 <= 1.188808 | margin >= +0.250602 [CERTIFIED PASS]
-    a = 1.716 (tau=0.41725, band-gap=2.58275) | t3 <= 1.236548 | margin >= +0.059644 [CERTIFIED PASS]
-    a = 1.714 (tau=0.41657, band-gap=2.58343) | t3 <= 1.246142 | margin >= +0.021266 [CERTIFIED PASS]
-    a = 1.713 (tau=0.41623, band-gap=2.58377) | t3 <= 1.250945 | margin >= +0.002054 [CERTIFIED PASS]
-    a = 1.712 (tau=0.41589, band-gap=2.58411) | t3 <= 1.255752 | margin >= -0.017174 [fail]
-    a = 1.711 (tau=0.41555, band-gap=2.58445) | t3 <= 1.260563 | margin >= -0.036418 [fail]
-    a = 1.710 (tau=0.41520, band-gap=2.58480) | t3 <= 1.265378 | margin >= -0.055678 [fail]
-    a = 1.709 (tau=0.41486, band-gap=2.58514) | t3 <= 1.270197 | margin >= -0.074953 [fail]
+    a = 1.750 (tau=0.42857, band-gap=2.57143) | t3 <= 1.075762 | margin >= +0.712488 [CERTIFIED PASS]
+    a = 1.726 (tau=0.42063, band-gap=2.57937) | t3 <= 1.188808 | margin >= +0.260303 [CERTIFIED PASS]
+    a = 1.716 (tau=0.41725, band-gap=2.58275) | t3 <= 1.236548 | margin >= +0.069344 [CERTIFIED PASS]
+    a = 1.714 (tau=0.41657, band-gap=2.58343) | t3 <= 1.246142 | margin >= +0.030966 [CERTIFIED PASS]
+    a = 1.713 (tau=0.41623, band-gap=2.58377) | t3 <= 1.250945 | margin >= +0.011754 [CERTIFIED PASS]
+    a = 1.712 (tau=0.41589, band-gap=2.58411) | t3 <= 1.255752 | margin >= -0.007474 [fail]
 
-=== THEOREM 1.2: GOLDBACH PROPOSITION (1 + a) [PRIME-ONLY q_2, ZERO Wu] ===
+=== THEOREM 1.2: GOLDBACH PROPOSITION (1 + a) [PURE D^well BOX-LEVEL, ZERO Wu] ===
 [CERTIFIED Goldbach switching] th0(0.10) >= 0.570469, ub0 <= 5.615998, sub >= 2.175012 ==> C_sw^GB <= 3.440986
 
   [goldbach_pure_lichtman] cuts (0.088, 0.14, 0.251), th0(al) >= 0.570431, th0(be) >= 0.554625, K_hi = 6.884200
@@ -56,21 +50,18 @@ Built certified F, f (h=2^-16, s<=32.0) and omega (h=2^-14, t<=12.0) in 12.3s
     g4   <= 19.031085
     g5   <= 13.559630
     g6   >= 1.342400
-    g7   >= 2.509421
+    g7   >= 2.591629
     g8   <= 0.985494
     g9   <= 3.889709
     g10  <= 3.949119
     g11  <= 0.071107
     g12  <= 0.341296
-    a = 1.900 (tau=0.47368) | g3 <= 0.822237 | margin >= +3.860668 [CERTIFIED PASS]
-    a = 1.850 (tau=0.45946) | g3 <= 1.250870 | margin >= +2.146133 [CERTIFIED PASS]
-    a = 1.813 (tau=0.44843) | g3 <= 1.576891 | margin >= +0.842049 [CERTIFIED PASS]
-    a = 1.795 (tau=0.44290) | g3 <= 1.738447 | margin >= +0.195825 [CERTIFIED PASS]
-    a = 1.790 (tau=0.44134) | g3 <= 1.783684 | margin >= +0.014879 [CERTIFIED PASS]
-    a = 1.788 (tau=0.44072) | g3 <= 1.801824 | margin >= -0.057679 [fail]
-    a = 1.786 (tau=0.44009) | g3 <= 1.819989 | margin >= -0.130340 [fail]
-    a = 1.785 (tau=0.43978) | g3 <= 1.829081 | margin >= -0.166709 [fail]
-    a = 1.784 (tau=0.43946) | g3 <= 1.838180 | margin >= -0.203104 [fail]
-    a = 1.782 (tau=0.43883) | g3 <= 1.856397 | margin >= -0.275973 [fail]
+    a = 1.900 (tau=0.47368) | g3 <= 0.822237 | margin >= +3.942876 [CERTIFIED PASS]
+    a = 1.850 (tau=0.45946) | g3 <= 1.250870 | margin >= +2.228341 [CERTIFIED PASS]
+    a = 1.813 (tau=0.44843) | g3 <= 1.576891 | margin >= +0.924257 [CERTIFIED PASS]
+    a = 1.795 (tau=0.44290) | g3 <= 1.738447 | margin >= +0.278033 [CERTIFIED PASS]
+    a = 1.790 (tau=0.44134) | g3 <= 1.783684 | margin >= +0.097087 [CERTIFIED PASS]
+    a = 1.788 (tau=0.44072) | g3 <= 1.801824 | margin >= +0.024529 [CERTIFIED PASS]
+    a = 1.787 (tau=0.44040) | g3 <= 1.810903 | margin >= -0.011789 [fail]
 
-Done in 33.3s. Saved UTF-8 JSON to certificado_p8_v3.json.
+Done in 31.7s. Saved UTF-8 JSON to certificado_p8_v3.json.

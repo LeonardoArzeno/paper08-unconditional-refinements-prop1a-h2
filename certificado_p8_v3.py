@@ -1,16 +1,18 @@
 # -*- coding: utf-8 -*-
 """
-Self-contained directed-rounding interval certificate for Paper 8 v3.0:
+Self-contained directed-rounding interval certificate for Paper 8 v3.1:
   "Unconditional Refinements of Proposition (1 - a) and Goldbach Proposition (1 + a),
    Multi-Profile Fractional Bounds for H_2, and Rational Shifted Convolutions for r(n)"
 
 Certifies with outward-rounded IEEE-754 float64 (math.nextafter) + 40-digit mpmath.iv:
   1. Theorem 1.1 (Fixed-shift / Twin Proposition (1 - a) and r(p+2) band gap):
-     - Pure Pascadi (2505.00653v2 Prop. 4.4, Prop. 5.2, Thm. 5.4; ZERO Wu table, prime-only q_2)
-     - Pascadi + Wu at level 4/7 only (ZERO Wu above 4/7, prime-only q_2)
+     - Pure Pascadi (2505.00653v2 Props. 4.4, 5.2, 5.5, Thm. 5.4 + box-level D^well Lemma;
+       ZERO Wu table, ZERO explicit-q_2 route)
+     - Pascadi + Wu strictly at level 4/7 (2*be + ga < 4/7)
   2. Theorem 1.2 (Goldbach Proposition (1 + a), uniform in even N):
-     - Pure Lichtman (2309.08522 Prop. 5.2, Prop. 6.1, Prop. 6.6 + degenerate case alpha=1
-       + Q_3=1 in g_3 + certified switching K_hi = 2*C_sw^GB <= 6.8842; ZERO Wu table, prime-only q_2)
+     - Pure Lichtman (2309.08522 Props. 3.2, 5.2, 6.1, 6.6 + Lemma 3.4 + degenerate case alpha=1
+       + box-level D^well Lemma + Q_3=1 in g_3 + certified switching K_hi = 2*C_sw^GB <= 6.8842;
+       ZERO Wu table, ZERO explicit-q_2 route)
 
 All outputs written in clean UTF-8.
 """
@@ -366,27 +368,8 @@ def certify_th_uv_env(mode: str, u_grid: np.ndarray, v_grid: np.ndarray, al: flo
     return out
 
 
-def th_pasc_explicit_lo(w0, w1):
-    """Pascadi Prop. 4.4 with one explicit prime factor q_2 ~ x^w (theta = 0)."""
-    w0 = np.asarray(w0, dtype=float); w1 = np.asarray(w1, dtype=float)
-    th1 = np.minimum(0.5 * (1.0 + w0), 1.0 - 1.5 * w1)
-    cap = 5.0 / 3.0 - 4.0 * w1
-    caso1 = (th1 - w1 >= 1.0 / 3.0 + 1e-12)
-    return np.where(caso1, th1, np.where(w1 < 1.0 / 3.0, np.minimum(th1, cap), 0.0)) - 1e-12
-
-
-def th_lic_explicit_gb_lo(w0, w1):
-    """Lichtman Prop. 5.2 (alpha = 1, Goldbach uniform) with one explicit prime q_2 ~ x^w."""
-    w0 = np.asarray(w0, dtype=float); w1 = np.asarray(w1, dtype=float)
-    th1 = np.minimum(np.minimum(0.5 * (1.0 + w0), 1.0 - TH / 2.0 - 1.5 * w1),
-                     (2.0 - (3.0 - 4.0 * TH) * w1) / (2.0 + 2.0 * TH))
-    cap = np.minimum(5.0 / 3.0 - TH - 4.0 * w1, 5.0 / 3.0 - 2.0 * TH / 3.0 - (4.0 - 2.0 * TH) * w1)
-    caso1 = (th1 - w1 >= 1.0 / 3.0 + 1e-12)
-    return np.where(caso1, th1, np.where(w1 < 1.0 / 3.0, np.minimum(th1, cap), 0.0)) - 1e-12
-
-
 def Q36_lo(u0, u1):
-    """Li-Liu Lemma 3.6 exponent Q_1(u) for fixed shift."""
+    """Li-Liu Lemma 3.6 (Fouvry-Grupp) exponent Q_1(u) for fixed shift."""
     u0 = np.asarray(u0, dtype=float); u1 = np.asarray(u1, dtype=float)
     c1 = np.where(u1 <= 2.0 / 7.0, 4.0 / 7.0 - u1, -1.0)
     c2 = np.where(u0 >= 2.0 / 7.0, np.maximum(2.0 - 6.0 * u1, 0.0), -1.0)
@@ -481,6 +464,7 @@ def certify_twins_p8_v3(C: CertifiedSieveTables, W: CertifiedWu47,
                         n1: int = 30000, n2: int = 1200, n3p: int = 1200, n4: int = 60) -> dict:
     assert 1.0 / 18.0 < al < be < (1.0 - 3.0 * be) / 3.0 < ga < 1.0 / 3.0
     assert be + ga > 1.0 / 3.0
+    assert 2.0 * be + ga < 4.0 / 7.0  # Required for BFI 4/7 baseline in t6, t7 (Li-Liu Lemma 2.4)
 
     th_al = certify_th0('twin', al, n=40)
     th_be = certify_th0('twin', be, n=40)
@@ -501,24 +485,22 @@ def certify_twins_p8_v3(C: CertifiedSieveTables, W: CertifiedWu47,
         out['t1'] = t1_pasc
         out['t2'] = t2_pasc
 
-    # t4, t5 (upper bound: includes Pascadi Thm 5.4(b) 3-prime envelope on u <= 1/4!)
+    # t4, t5 (upper bound: Li-Liu Lemma 3.6 + box-level D^well Lemma via Pascadi Prop. 5.5(a)-(b))
     for key, hi in (('t4', 1.0 / 3.0), ('t5', ga)):
         u = np.unique(np.concatenate([np.linspace(al, hi, n1 + 1), [x for x in (0.25, 2.0 / 7.0) if al < x < hi]]))
         _, mhi = med_log(u)
         u0, u1 = u[:-1], u[1:]
         q36 = Q36_lo(u0, u1)
         th1 = th1_box_lo('twin', u0, u1)
-        th_exp = th_pasc_explicit_lo(u0, u1)
-        # Coarse continuum envelope of Thm 5.4(b) on [al, 0.25] (100 boxes, conservative on every fine cell!)
+        # Coarse continuum envelope of Prop. 5.5(b) on [al, 0.25] (100 boxes, conservative on every fine cell!)
         u_env_grid = np.linspace(al, 0.25, 101)
         th_env_coarse = certify_th_u_env('twin', u_env_grid, al, n_al=20)
         idx_c = np.clip(np.searchsorted(u_env_grid, u1, side='right') - 1, 0, len(th_env_coarse) - 1)
         idx_c0 = np.clip(np.searchsorted(u_env_grid, u0, side='right') - 1, 0, len(th_env_coarse) - 1)
         th_env = np.where(u1 <= 0.25, np.minimum(th_env_coarse[idx_c0], th_env_coarse[idx_c]), 0.5)
         rem = q36
-        rem = np.where((2.0 * u1 <= th1) & (th1 - u1 > al), np.maximum(rem, th1 - u1), rem)
-        rem = np.where((2.0 * u1 <= th_env) & (th_env - u1 > al), np.maximum(rem, th_env - u1), rem)
-        rem = np.where(th_exp - u1 > al, np.maximum(rem, th_exp - u1), rem)
+        rem = np.where((2.0 * u1 <= th1 - 1e-9) & (th1 - u1 > al), np.maximum(rem, th1 - u1), rem)
+        rem = np.where((2.0 * u1 <= th_env - 1e-9) & (th_env - u1 > al), np.maximum(rem, th_env - u1), rem)
         best = C.F_up(np.maximum(dn_arr(rem / al), 1e-9))
         if use_wu47:
             sw0 = dn_arr((4.0 / 7.0 - u1) / al)
@@ -526,7 +508,7 @@ def certify_twins_p8_v3(C: CertifiedSieveTables, W: CertifiedWu47,
             best = np.where(u1 <= 2.0 / 7.0, np.minimum(best, F_wu47_up(C, W, sw0, sw1)), best)
         out[key] = ch * float(np.sum(best * mhi)) * (1.0 + FOLGA)
 
-    # t6, t7 (lower bound, STRICTLY PRIME-ONLY q_2 + Pascadi Thm 5.4(b) strictly in D^-(D)!)
+    # t6, t7 (lower bound: BFI 4/7 baseline + pure box-level D^well Lemma via Pascadi Prop. 5.5(a)-(b))
     def int67(vlo, vhi, tri):
         u = np.linspace(al, be, n2 + 1)
         v = np.linspace(vlo, vhi, n2 + 1)
@@ -539,14 +521,11 @@ def certify_twins_p8_v3(C: CertifiedSieveTables, W: CertifiedWu47,
             best = f_wu47_dn(C, W, dn_arr((4.0 / 7.0 - U1 - V1) / al), up_arr((4.0 / 7.0 - U0 - V0) / al))
         else:
             best = C.f_dn(dn_arr((4.0 / 7.0 - U1 - V1) / al))
-        tv = th_pasc_explicit_lo(V0, V1)
-        best = np.where(2.0 * U1 + V1 <= tv - 1e-9, np.maximum(best, C.f_dn(dn_arr((tv - U1 - V1) / al))), best)
-        tu = th_pasc_explicit_lo(U0, U1)
-        best = np.where(U1 + 2.0 * V1 <= tu - 1e-9, np.maximum(best, C.f_dn(dn_arr((tu - U1 - V1) / al))), best)
+        # Pure box-level D^well(D) via Pascadi Prop. 5.5(a): d = p2*p1*c in D^well(D) iff 2v <= th and v+2u <= th!
         t1v = th1_box_lo('twin', V0, V1)
-        best = np.where((V1 <= 0.25) & (V1 + 3.0 * U1 <= t1v - 1e-9),
-                        np.maximum(best, C.f_dn(dn_arr((t1v - U1 - V1) / al))), best)
-        # Coarse 2D continuum envelope of Pascadi Thm 5.4(b) on V <= 0.25 (60x60 boxes, conservative on every fine box!)
+        ok_a = (2.0 * V1 <= t1v - 1e-9) & (V1 + 2.0 * U1 <= t1v - 1e-9)
+        best = np.where(ok_a, np.maximum(best, C.f_dn(dn_arr((t1v - U1 - V1) / al))), best)
+        # Coarse 2D continuum envelope of Pascadi Prop. 5.5(b) on V <= 0.25 (40x40 boxes, conservative on every fine box!)
         if vlo < 0.25:
             v_top = min(vhi, 0.25)
             uc = np.linspace(al, be, 41)
@@ -560,8 +539,8 @@ def certify_twins_p8_v3(C: CertifiedSieveTables, W: CertifiedWu47,
             IU1, IV1 = np.meshgrid(iu1, iv1, indexing='ij')
             th_uv = np.minimum(np.minimum(th_uv_c[IU0, IV0], th_uv_c[IU0, IV1]),
                                np.minimum(th_uv_c[IU1, IV0], th_uv_c[IU1, IV1]))
-            best = np.where((V1 <= 0.25) & (U1 <= V0) & (V1 + 3.0 * U1 <= th_uv - 1e-9),
-                            np.maximum(best, C.f_dn(dn_arr((th_uv - U1 - V1) / al))), best)
+            ok_b = (V1 <= 0.25) & (U1 <= V0) & (2.0 * V1 <= th_uv - 1e-9) & (V1 + 2.0 * U1 <= th_uv - 1e-9)
+            best = np.where(ok_b, np.maximum(best, C.f_dn(dn_arr((th_uv - U1 - V1) / al))), best)
         return cl * float(np.sum(np.where(dentro, best, 0.0) * np.outer(mu, mv))) * (1.0 - FOLGA)
 
     out['t6'] = int67(al, be, True)
@@ -642,7 +621,7 @@ def certify_goldbach_p8_v3(C: CertifiedSieveTables, al: float, be: float, ga: fl
     out['g1'] = dn(cl * float(C.f_dn(dn(th_al / al))))
     out['g2'] = dn(dn(2.0 * ENG_lo / be) * float(C.f_dn(dn(th_be / be))))
 
-    # g4, g5 (upper bound: includes Lichtman Prop. 6.6(b) 3-prime envelope on u <= 25/128!)
+    # g4, g5 (upper bound: pure box-level D^well Lemma via Lichtman Prop. 6.1(a)-(b))
     mu1 = 25.0 / 128.0
     u_env_g = np.linspace(al, mu1, 81)
     th_env_g_coarse = certify_th_u_env('gb', u_env_g, al, n_al=20)
@@ -651,18 +630,16 @@ def certify_goldbach_p8_v3(C: CertifiedSieveTables, al: float, be: float, ga: fl
         _, mhi = med_log(u)
         u0, u1 = u[:-1], u[1:]
         th1 = th1_box_lo('gb', u0, u1)
-        th_exp = th_lic_explicit_gb_lo(u0, u1)
         idx_c = np.clip(np.searchsorted(u_env_g, u1, side='right') - 1, 0, len(th_env_g_coarse) - 1)
         idx_c0 = np.clip(np.searchsorted(u_env_g, u0, side='right') - 1, 0, len(th_env_g_coarse) - 1)
         th_env = np.where(u1 <= mu1, np.minimum(th_env_g_coarse[idx_c0], th_env_g_coarse[idx_c]), 0.5)
         th = np.full_like(u0, 0.5)
-        th = np.where(2.0 * u1 <= th1, np.maximum(th, th1), th)
-        th = np.where(2.0 * u1 <= th_env, np.maximum(th, th_env), th)
-        th = np.maximum(th, th_exp)
+        th = np.where(2.0 * u1 <= th1 - 1e-9, np.maximum(th, th1), th)
+        th = np.where(2.0 * u1 <= th_env - 1e-9, np.maximum(th, th_env), th)
         s_lo = dn_arr((th - u1) / al)
         out[key] = ch * float(np.sum(C.F_up(s_lo) * mhi)) * (1.0 + FOLGA)
 
-    # g6, g7 (lower bound, STRICTLY PRIME-ONLY q_2 + Lichtman Prop. 6.6(b) strictly in D^-(D)!)
+    # g6, g7 (lower bound: BV 1/2 baseline + pure box-level D^well Lemma via Lichtman Prop. 6.1(a)-(b))
     def int67(vlo, vhi, tri):
         u = np.linspace(al, be, n2 + 1)
         v = np.linspace(vlo, vhi, n2 + 1)
@@ -672,12 +649,10 @@ def certify_goldbach_p8_v3(C: CertifiedSieveTables, al: float, be: float, ga: fl
         U1, V1 = np.meshgrid(u[1:], v[1:], indexing='ij')
         dentro = (U1 <= V0) if tri else np.ones_like(U0, dtype=bool)
         th = np.full_like(U0, 0.5)
-        tv = th_lic_explicit_gb_lo(V0, V1)
-        th = np.where(2.0 * U1 + V1 <= tv - 1e-9, np.maximum(th, tv), th)
-        tu = th_lic_explicit_gb_lo(U0, U1)
-        th = np.where(U1 + 2.0 * V1 <= tu - 1e-9, np.maximum(th, tu), th)
+        # Pure box-level D^well(D) via Lichtman Prop. 6.1(a): d = p2*p1*c in D^well(D) iff 2v <= th and v+2u <= th!
         t1v = th1_box_lo('gb', V0, V1)
-        th = np.where((V1 <= mu1) & (V1 + 3.0 * U1 <= t1v - 1e-9), np.maximum(th, t1v), th)
+        ok_a = (2.0 * V1 <= t1v - 1e-9) & (V1 + 2.0 * U1 <= t1v - 1e-9)
+        th = np.where(ok_a, np.maximum(th, t1v), th)
         if vlo < mu1:
             v_top = min(vhi, mu1)
             uc = np.linspace(al, be, 41)
@@ -691,7 +666,8 @@ def certify_goldbach_p8_v3(C: CertifiedSieveTables, al: float, be: float, ga: fl
             IU1, IV1 = np.meshgrid(iu1, iv1, indexing='ij')
             th_uv = np.minimum(np.minimum(th_uv_c[IU0, IV0], th_uv_c[IU0, IV1]),
                                np.minimum(th_uv_c[IU1, IV0], th_uv_c[IU1, IV1]))
-            th = np.where((V1 <= mu1) & (U1 <= V0) & (V1 + 3.0 * U1 <= th_uv - 1e-9), np.maximum(th, th_uv), th)
+            ok_b = (V1 <= mu1) & (U1 <= V0) & (2.0 * V1 <= th_uv - 1e-9) & (V1 + 2.0 * U1 <= th_uv - 1e-9)
+            th = np.where(ok_b, np.maximum(th, th_uv), th)
         s_lo = dn_arr((th - U1 - V1) / al)
         return cl * float(np.sum(np.where(dentro, C.f_dn(s_lo), 0.0) * np.outer(mu, mv))) * (1.0 - FOLGA)
 
@@ -788,7 +764,7 @@ def main() -> None:
 
     # 1. Fixed-shift Proposition (1 - a): Pure Pascadi (ZERO Wu!) and Pascadi + Wu at 4/7 only
     al_t, be_t, ga_t = 0.089, 0.143, 0.275
-    print(f"\n=== THEOREM 1.1: FIXED-SHIFT PROPOSITION (1 - a) [cuts ({al_t}, {be_t}, {ga_t}), PRIME-ONLY q_2] ===")
+    print(f"\n=== THEOREM 1.1: FIXED-SHIFT PROPOSITION (1 - a) [cuts ({al_t}, {be_t}, {ga_t}), PURE D^well BOX-LEVEL] ===")
     for label, use_wu in [("pure_pascadi_no_wu", False), ("pascadi_plus_wu47", True)]:
         T = certify_twins_p8_v3(C, W, al_t, be_t, ga_t, use_wu47=use_wu)
         print(f"\n  [{label}] th0(al) >= {T['th_al']:.6f}, th0(be) >= {T['th_be']:.6f}")
@@ -796,7 +772,7 @@ def main() -> None:
             sgn = ">=" if k in ('t1', 't2', 't6', 't7') else "<="
             print(f"    {k:4s} {sgn} {T[k]:.6f}")
         rows = []
-        for a in (1.750, 1.726, 1.716, 1.714, 1.713, 1.712, 1.711, 1.710, 1.709):
+        for a in (1.750, 1.726, 1.716, 1.714, 1.713, 1.712):
             m, t3 = margin_twins(T, a)
             tau = 1.0 - 1.0 / a
             status = "CERTIFIED PASS" if m > 0 else "fail"
@@ -804,8 +780,8 @@ def main() -> None:
             rows.append({'a': a, 'tau': tau, 'band_gap': 3.0 - tau, 't3_hi': t3, 'margin_lo': m, 'pass': bool(m > 0)})
         results[label] = {'cuts': [al_t, be_t, ga_t], 'terms': T, 'margins': rows}
 
-    # 2. Goldbach Proposition (1 + a): Pure Lichtman + Q_3=1 in g3 + certified K_hi (ZERO Wu, PRIME-ONLY q_2!)
-    print("\n=== THEOREM 1.2: GOLDBACH PROPOSITION (1 + a) [PRIME-ONLY q_2, ZERO Wu] ===")
+    # 2. Goldbach Proposition (1 + a): Pure Lichtman + Q_3=1 in g3 + certified K_hi (ZERO Wu, PURE D^well BOX-LEVEL!)
+    print("\n=== THEOREM 1.2: GOLDBACH PROPOSITION (1 + a) [PURE D^well BOX-LEVEL, ZERO Wu] ===")
     C_sw_gb = certify_goldbach_Csw(C)
     assert C_sw_gb < 3.4421
     K_hi = up(2.0 * 3.4421)  # 6.8842 (conservative)
@@ -816,7 +792,7 @@ def main() -> None:
         sgn = ">=" if k in ('g1', 'g2', 'g6', 'g7') else "<="
         print(f"    {k:4s} {sgn} {G[k]:.6f}")
     rows_g = []
-    for a in (1.900, 1.850, 1.813, 1.795, 1.790, 1.788, 1.786, 1.785, 1.784, 1.782):
+    for a in (1.900, 1.850, 1.813, 1.795, 1.790, 1.788, 1.787):
         m, g3 = margin_goldbach(G, a)
         tau = 1.0 - 1.0 / a
         status = "CERTIFIED PASS" if m > 0 else "fail"
