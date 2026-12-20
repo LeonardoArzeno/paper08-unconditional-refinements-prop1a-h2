@@ -1,8 +1,8 @@
 # Unconditional Refinements of Proposition (1 - a) and Goldbach Proposition (1 + a), Multi-Profile Fractional Bounds for H_2, and Rational Shifted Convolutions for r(n)
 
-Paper 8 (v3.0.0) ? Leonardo Arzeno (ORCID [0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))
+Paper 8 (v3.0.0) · Leonardo Arzeno (ORCID [0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))
 
-Zenodo: version `v3.0.0` [10.5281/zenodo.25453168](https://doi.org/10.5281/zenodo.25453168) ([record](https://zenodo.org/records/25453168)) ? previous version `v2.3` [10.5281/zenodo.24801006](https://doi.org/10.5281/zenodo.24801006) ? all versions [10.5281/zenodo.24724232](https://doi.org/10.5281/zenodo.24724232).
+Zenodo: version `v3.0.0` [10.5281/zenodo.25453168](https://doi.org/10.5281/zenodo.25453168) ([record](https://zenodo.org/records/25453168)) · previous version `v2.3` [10.5281/zenodo.24801006](https://doi.org/10.5281/zenodo.24801006) · all versions [10.5281/zenodo.24724232](https://doi.org/10.5281/zenodo.24724232).
 
 ## Highlights of v3.0.0 (2026-12-20)
 
