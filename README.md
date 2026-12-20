@@ -2,7 +2,7 @@
 
 Paper 8 (v3.0.0) ? Leonardo Arzeno (ORCID [0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))
 
-Zenodo concept DOI (all versions): [10.5281/zenodo.24724232](https://doi.org/10.5281/zenodo.24724232) ? Previous version v2.3: [10.5281/zenodo.24801006](https://doi.org/10.5281/zenodo.24801006) (tag `zenodo-24801006`, commit `69cbb7e`).
+Zenodo: version `v3.0.0` [10.5281/zenodo.25453168](https://doi.org/10.5281/zenodo.25453168) ([record](https://zenodo.org/records/25453168)) ? previous version `v2.3` [10.5281/zenodo.24801006](https://doi.org/10.5281/zenodo.24801006) ? all versions [10.5281/zenodo.24724232](https://doi.org/10.5281/zenodo.24724232).
 
 ## Highlights of v3.0.0 (2026-12-20)
 
