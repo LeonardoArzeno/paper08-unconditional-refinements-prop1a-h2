@@ -1,25 +1,28 @@
-# Unconditional Refinements of Proposition (1 - a) via Lichtman's Dispersion Estimates, Multi-Profile Fractional Bounds for H_2, and Rational Shifted Convolutions for r(n)
+# Unconditional Refinements of Proposition (1 - a) and Goldbach Proposition (1 + a), Multi-Profile Fractional Bounds for H_2, and Rational Shifted Convolutions for r(n)
 
-Paper 8 · Leonardo Arzeno (ORCID [0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))
+Paper 8 (v3.0.0) ? Leonardo Arzeno (ORCID [0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))
 
-Zenodo: [10.5281/zenodo.24801006](https://doi.org/10.5281/zenodo.24801006) (version 2.3, 2026-12-03). All versions: [10.5281/zenodo.24724232](https://doi.org/10.5281/zenodo.24724232).
+Zenodo concept DOI (all versions): [10.5281/zenodo.24724232](https://doi.org/10.5281/zenodo.24724232) ? Previous version v2.3: [10.5281/zenodo.24801006](https://doi.org/10.5281/zenodo.24801006) (tag `zenodo-24801006`, commit `69cbb7e`).
 
-## Published files
+## Highlights of v3.0.0 (2026-12-20)
 
-Commit [`69cbb7ea902e4d1040554891fccb7d541fba7a4c`](https://github.com/LeonardoArzeno/paper08-unconditional-refinements-prop1a-h2/tree/69cbb7ea902e4d1040554891fccb7d541fba7a4c) (tag `zenodo-24801006`) holds exactly the 9 files of the Zenodo record above. Each blob was checked against the md5 that Zenodo reports:
+- **Theorem 1.1(a) (Wu-free Proposition $(1 - 1.714)$):** Upgrades Lichtman's $\theta = 7/32$ dispersion to Pascadi's fixed-shift dispersion (`arXiv:2505.00653v2`, $\theta = 0$), certified via outward-rounded interval arithmetic with margin $\ge +0.016019$ and band gap $r(p+2) > \frac{10}{3}(p+2)^{2.58343}$ (prime-only $q_2$, zero Wu table).
+- **Theorem 1.1(b) (Proposition $(1 - 1.713)$):** Pascadi dispersion + Wu double sieve strictly at level $4/7$, certified margin $\ge +0.002054$ and band gap $2.58377$.
+- **Theorem 1.2 (Wu-free Goldbach Proposition $(1 + 1.790)$):** Self-contained degenerate-factorization lemma + Lichtman Goldbach-uniform dispersion + $Q_3 = 1$ double well-factorable level + certified switching $C_{\mathrm{sw}}^{\mathrm{GB}} \le 3.4421$, certified margin $\ge +0.014879$ (beating Li--Liu's $1.90$ by $0.110$).
+- **Theorems 1.3 & 1.4:** Multi-profile fractional bound $H_2 \le 31{,}108$ ($k = 3{,}422$) and Lean 4 formalization of $18$ modular/Vaughan identities for $\widehat{R}$ (`ConvolucaoRacionalVaughan.lean`, zero `sorry`).
+
+## Release v3.0.0 files
 
 | File | Bytes | md5 |
 |---|---:|---|
 | `ConvolucaoRacionalVaughan.lean` | 17452 | `2f521e017b359417ae80f5417be0daf4` |
-| `Paper8_Unconditional_Refinements_Prop1a_and_H2.pdf` | 1226746 | `8b40bc98f60e37988dbd46567d727607` |
-| `Paper8_Unconditional_Refinements_Prop1a_and_H2.tex` | 32827 | `9345347836453f56507bbc354df3b0c0` |
+| `Paper8_v3_Unconditional_Refinements.pdf` | 484028 | `f86974328efb2eede003757ea637b270` |
+| `Paper8_v3_Unconditional_Refinements.tex` | 36558 | `66b3b35cbfed31de01c07d0d59d89054` |
 | `certifica_paper8.py` | 16953 | `0dedd49acbff8bec6d4b46675804a796` |
-| `certifica_paper8_intervalos_fino.py` | 15941 | `6d5dae90fdce40dbe064433a8706bc74` |
-| `certificado_goldbach.py` | 21608 | `1310471a53ed86c3b5e62451fcfd72e0` |
-| `certificado_p8.py` | 14950 | `c7d32a5c7a3b2d5970bec49909f19e42` |
-| `certificado_p8_wu_P6.json` | 1593 | `3229b514730b0e38dd7f0fe5d2222710` |
-| `fig_paper8_records.png` | 604837 | `c71f0b5575312e919a3edefd197cf7df` |
+| `certificado_p8_v3.json` | 7289 | `295bc052e4cb614d606e8950ae9ef72b` |
+| `certificado_p8_v3.py` | 40182 | `cf00ed8750f3d2b459095a72d2524dbd` |
+| `certificado_p8_v3_output.txt` | 3966 | `3f2078cedfe947c1c03f36ac6b7eb4fe` |
 
 ## License
 
-As on the Zenodo record: `cc-by-4.0`.
+`cc-by-4.0`.
